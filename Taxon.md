@@ -20,5 +20,7 @@ There are two distinct columns to help identify the publication (usually a resea
 
 The database seeds should include a basic classification of plants.
 
+The Person_Taxon table represents taxonomic groups for which a person is a specialist.
+
 TODO: level should be a FK to a detailed table? Maybe taxonomic_category?? Should that table be Translatable? 
 TODO: is it necessary to specify the "type" of clade (infrasp, subsp, etc)? Should all children of a clade be of the same level? (ATTENTION)
