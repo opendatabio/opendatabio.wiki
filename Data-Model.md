@@ -5,7 +5,7 @@ The models are divided into:
 - [[Core Objects]]
 - [[Auxiliary Objects]]
 - [[Interface and data access]]
-- Audit module: To be detailed
+- Audit module: To be detailed. It is fundamental that the [[Identification]] table has full audit history, easily accessed.
 - Temporary tables
 
 # Programing directives and naming conventions
