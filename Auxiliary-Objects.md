@@ -1,0 +1,11 @@
+![Auxiliary model](https://raw.githubusercontent.com/opendatabio/opendatabio/master/datamodel/aux.png)
+
+A **Person** entry represents one person which may or may not be directly involved with the database. It is used to store information about plant and voucher collectors, specialists, and database users. When registering a new person, the system suggests the name abbreviation, but the user is free to change it to better adapt it to the usual abbreviation used by each person. The abbreviation should be unique for one Person. (ATTENTION)
+
+The Person_Taxon table represents [[taxonomic|Taxon]] groups for which a person is a specialist. The Herbarium foreign key is used to list to which herbarium a person is associated.
+
+The **BibReference** table should contain only the bibtex reference. The BibKey, authors and other relevant fields should be extracted from it and may be used in index-based functions for searching. The Bibkey should be unique in the database.
+
+The **Herbarium** object stores basic information about a herbarium, plus the identification code for this herbarium in the Index Herbariorum (http://sweetgum.nybg.org/science/ih/).
+
+**Images** are similar to Trait measurements in that they might be associated with all types of objects. It is possible to organize them in tags, such as "leaves" or "seeds" to indicate what are depicted in the image. It is still an open question whether the images will be stored as binary data inside the database, or in the server storage. Some sample tags should be provided on the database seed.
