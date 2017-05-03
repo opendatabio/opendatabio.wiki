@@ -1,5 +1,7 @@
 The Opendatabio project aims to provide a flexible but robust framework for storing, analysing and exporting biological data. It is specially focused on plant biology, but it can also be used for other taxons as well. The main features of this database include the ability to define arbitrary [[Traits]] that can be measured on individual marked plants. These traits may then be used to analyse these plants and generate reports. You can check the full [[Data Model]] specification.
 
+The code and documentation are being written in English to expand the possibilities of cooperation with other research groups, but the interface should be translatable to other languages, most notably Portuguese and Spanish.
+
 The project should have a main module for querying the database directly, including new data and editing or deleting existing data. The data entry on this module will consist on predetermined pages for the base objects and on flexible [[Forms]] to enter used defined variables. It should also allow for flexible searches on all database objects, using the defined fields or user supplied Traits. These searches may be saved as user defined data filters. These should be detailed later (TODO).
 
 There will also be modules for the bulk import and export of data.
