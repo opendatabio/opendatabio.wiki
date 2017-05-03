@@ -2,7 +2,7 @@ The Opendatabio project aims to provide a flexible but robust framework for stor
 
 The code and documentation are being written in English to expand the possibilities of cooperation with other research groups, but the interface should be translatable to other languages, most notably Portuguese and Spanish.
 
-The project should have a main module for querying the database directly, including new data and editing or deleting existing data. The data entry on this module will consist on predetermined pages for the base objects and on flexible [[Forms|Form]] to enter used defined variables. It should also allow for flexible searches on all database objects, using the defined fields or user supplied Traits. These searches may be saved as user defined data filters. These should be detailed later (TODO).
+The project should have a main module for querying the database directly, including new data and editing or deleting existing data. The data entry on this module will consist on predetermined pages for the base objects and on flexible [[Forms|Interface and data access]] to enter used defined variables. It should also allow for flexible searches on all database objects, using the defined fields or user supplied Traits. These searches may be saved as user defined data filters. These should be detailed later (TODO).
 
 There will also be modules for the bulk import and export of data.
 
