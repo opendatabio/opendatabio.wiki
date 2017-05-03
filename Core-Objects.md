@@ -6,4 +6,6 @@ Each Object may have an associated note, regarding sampling procedure, location 
 
 TODO: study whether we should use the Nested Set Model for hierarquical data: http://mikehillyer.com/articles/managing-hierarchical-data-in-mysql/ OR storage procedures to emulate CONNECT BY
 
+Look at https://github.com/etrepat/baum for Nested Set Model implementation.
+
 The entities related to the Core Objects are [[Identification]], [[Trait]] (with Categories and Measures) and [[Image|Auxiliary Objects]].
