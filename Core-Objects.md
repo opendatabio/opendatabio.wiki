@@ -4,6 +4,8 @@ All core objects are of the base class "Object". This allows for a single foreig
 
 Each Object may have an associated note, regarding sampling procedure, location details, etc.
 
+TODO: each Object should have an optional BibReference?
+
 TODO: study whether we should use the Nested Set Model for hierarquical data: http://mikehillyer.com/articles/managing-hierarchical-data-in-mysql/ OR storage procedures to emulate CONNECT BY
 
 Look at https://github.com/etrepat/baum for Nested Set Model implementation.
