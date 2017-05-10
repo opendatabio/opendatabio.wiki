@@ -12,4 +12,4 @@ There should be a structure to store which **Plugins** are installed on a given 
 
 A **Form** is an organized group of variables, defined by a User in order to create a custom form that can be filled in in the system. A Form consists of a group of ordered Traits, which can be marked as "mandatory". Related entities are the **Report** and the **Filter**.
 
-A **Job** system may be put in place to deal with background tasks. An user should be allowed to create a job; cancel a job; list all past and active jobs; see the details of a finished job (including possibly the data imported by it or the data selected by it, in case the job is a query or data import).
+A **Job** system may be put in place to deal with background tasks. An user should be allowed to create a job; cancel a job; list all past and active jobs; see the details of a finished job (including possibly the data imported by it or the data selected by it, in case the job is a query or data import). TODO: read https://laravel.com/docs/5.4/queues
