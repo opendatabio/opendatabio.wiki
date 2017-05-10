@@ -8,4 +8,6 @@ The **BibReference** table should contain only the bibtex reference. The BibKey,
 
 The **Herbarium** object stores basic information about a herbarium, plus the identification code for this herbarium in the Index Herbariorum (http://sweetgum.nybg.org/science/ih/).
 
+TODO: Should SiteConfig be replaced by DotEnv configuration?
+
 **Images** are similar to Trait measurements in that they might be associated with all types of objects. It is possible to organize them in tags, such as "leaves" or "seeds" to indicate what are depicted in the image. It is still an open question whether the images will be stored as binary data inside the database, or in the server storage. Some sample tags should be provided on the database seed.
