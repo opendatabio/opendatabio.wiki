@@ -4,7 +4,9 @@ A **Person** entry represents one person which may or may not be directly involv
 
 The Person_Taxon table represents [[taxonomic|Taxon]] groups for which a person is a specialist. The Herbarium foreign key is used to list to which herbarium a person is associated.
 
-The **BibReference** table should contain only the bibtex reference, formated as text. The BibtexKey, authors and other relevant fields should be extracted from it and may be used in index-based functions for searching. The Bibtexkey should be unique in the database, and a helper function should be provided to standardize it. The importation and update of BibReferences perform checks to ensure that each entry is valid, but the accessor methods return "Invalid" in case a corrupted entry is already stored in the database.
+The **BibReference** table should contain only the bibtex reference, formated as text. The BibtexKey, authors and other relevant fields are extracted from it. The Bibtexkey should be unique in the database, and a helper function is be provided to standardize it, with format <von? last name> <year> <first word of title>. The "von part" of the name is the "von", "di", "de la",  which are part of the last name for the authors. The first word of the title ignores common stop-words, such as "a", "the", or "in".
+
+The importation and update of BibReferences perform checks to ensure that each entry is valid, but the accessor methods return "Invalid" in case a corrupted entry is already stored in the database. Currently, this may happen if the first author name has an escape sequence (such as \'e; see issue #11).
 
 The **Herbarium** object stores basic information about a herbarium, plus the identification code for this herbarium in the Index Herbariorum (http://sweetgum.nybg.org/science/ih/).
 
