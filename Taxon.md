@@ -1,4 +1,4 @@
-![Taxon model](https://raw.githubusercontent.com/opendatabio/opendatabio/master/datamodel/taxon.png)
+![Taxon model](https://raw.githubusercontent.com/opendatabio/datamodel/master/taxon.png)
 
 The general idea behind the taxon model is that is should present tools for easily incorporating valid taxonomic names, with spell checking and added metadata, but allowing for the inclusion of names that are not considered valid (because they are still unpublished, are rare and thus not found in online databases, or because the user disagrees with the validity status of the databases).
 
