@@ -1,4 +1,4 @@
-![Trait model](https://raw.githubusercontent.com/opendatabio/opendatabio/master/datamodel/traits.png)
+![Trait model](https://raw.githubusercontent.com/opendatabio/datamodel/master/traits.png)
 
 The **Trait** table represent user defined traits that can be associated with an **Object**. These can refer to a [[Plant]], [[Voucher|Plant]], [[Sample|Plant]], [[Location]] or even [[Taxon]]. Each trait should have a category: quantitative, categorical (qualitative), ordinal, color, text, database object (plus number). Quantitative variables must have a default measurement unit. Helper functions may be defined (TODO: how?) to convert from one unit to another in data import. Categorical traits should be suplemented by a list of categories (including a "Not available"; TODO!); ordinal traits should include the list of categories and the ordinal scale. Each rank should be unique for a trait of ordinal type.
 
