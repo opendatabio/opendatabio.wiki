@@ -1,4 +1,4 @@
-![Auxiliary model](https://raw.githubusercontent.com/opendatabio/opendatabio/master/datamodel/aux.png)
+![Auxiliary model](https://raw.githubusercontent.com/opendatabio/datamodel/master/aux.png)
 
 A **Person** entry represents one person which may or may not be directly involved with the database. It is used to store information about plant and voucher collectors, specialists, and database users. When registering a new person, the system suggests the name abbreviation, but the user is free to change it to better adapt it to the usual abbreviation used by each person. The abbreviation should be unique for one Person. (ATTENTION)
 
