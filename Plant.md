@@ -1,4 +1,4 @@
-![Plant model](https://raw.githubusercontent.com/opendatabio/opendatabio/master/datamodel/objects.png)
+![Plant model](https://raw.githubusercontent.com/opendatabio/datamodel/master/objects.png)
 
 The **Plant** table represents a marked plant. Each plant is identified by a unique combination of location and tag. One **Voucher** represents a voucher stored in a herbarium. It may have been taken from a marked plant, in which case the "parent_id" of the voucher should point to this plant object, but this is not mandatory. Each voucher is identified by a unique combination of collector and number. One **Sample** represents a sample taken from either a marked plant, a voucher or a location (eg, soil sample). The "parent_id" from the sample should point to the apropriate parent. ATTENTION: should samples have unique identifiers?
 
