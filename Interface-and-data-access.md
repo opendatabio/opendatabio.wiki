@@ -4,7 +4,7 @@ The **Census** and **Project** tables refer to grouping of objects or measuremen
 
 The **User** table stores information about the database users and administrators. It is connected with the **Role** table, which is in turn used to specify which operations are allowed in the **Access** table (ACL; not to be confused with the DataAccess, above). Each **User** is associated with a single [[Person|Auxiliary Objects]]. When a new user is registered on the database, she can either create a new Person, or associate herself with an existing Person. TODO: read https://laravel.com/docs/5.4/authorization - see issue #3.
 
-The **Translation** table stores information to translate the interface to other languages. The **UserTranslation** translates user data, such as [[Trait]] names and categories, to other languages.
+The **UserTranslation** translates user data, such as [[Trait]] names and categories, to other languages.
 
 The **Site_Config** table is a key/value relation, with configurations pertaining to this installation. It can have as keys "title", "tag" (for the main page), "proxy url", "proxy port", "proxy user" and "proxy password".
 
