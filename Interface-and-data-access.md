@@ -6,10 +6,8 @@ The **User** table stores information about the database users and administrator
 
 The **UserTranslation** translates user data, such as [[Trait]] names and categories, to other languages.
 
-The **Site_Config** table is a key/value relation, with configurations pertaining to this installation. It can have as keys "title", "tag" (for the main page), "proxy url", "proxy port", "proxy user" and "proxy password".
-
 There should be a structure to store which **Plugins** are installed on a given database and which are the compatible system versions.
 
 A **Form** is an organized group of variables, defined by a User in order to create a custom form that can be filled in in the system. A Form consists of a group of ordered Traits, which can be marked as "mandatory". Related entities are the **Report** and the **Filter**.
 
-The **Job** and **UserJob* tables are used to background tasks, such as importing and exporting data. Any user should be allowed to create a job; cancel their own jobs; list all past and active jobs; see the details of a finished job. The Job table contains the data used by the Laravel framework to interact with the Queue. The data from this table is deleted when the job runs successfully. The UserJob entity is used to keep this information, along with allowing for job logs, retrying failed jobs and cancelling jobs that have not yet finished.
+The **Job** and **UserJob** tables are used to background tasks, such as importing and exporting data. Any user should be allowed to create a job; cancel their own jobs; list all past and active jobs; see the details of a finished job. The Job table contains the data used by the Laravel framework to interact with the Queue. The data from this table is deleted when the job runs successfully. The UserJob entity is used to keep this information, along with allowing for job logs, retrying failed jobs and cancelling jobs that have not yet finished.
