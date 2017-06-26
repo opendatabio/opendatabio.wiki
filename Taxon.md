@@ -4,7 +4,7 @@ The general idea behind the taxon model is that is should present tools for easi
 
 In the **Taxon** table, the column "level" represents the taxonomic level (such as order, genera, etc). It should be standardized. The column "parent_id" indicates the parent of this taxon, which may be several levels above it. Check: the parent level should be strictly higher. One special node is the "root" of the taxonomic tree.
 
-The only exception is the "clade" level, which is not taxonomic. It may represent subspecies, infraspecies, categories, varieties, or morphospecies (which is selected in column "category_id"), or it may represent any larger clade. The parent level checking must be done to ensure that the parent of each valid child of a clade has a strictly higher level.
+The only exception is the "clade" level, which is not taxonomic. It may represent a set of subspecies, infraspecies, categories, varieties, or morphospecies (which is selected in column "category_id"), or it may represent any larger clade. The parent level checking must be done to ensure that the parent of each valid child of a clade has a strictly higher level.
 
 In the case that an intermediate level is registered, the system should check and allow the user to register the relevant children. (TODO: clarify)
 
