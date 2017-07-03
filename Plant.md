@@ -4,7 +4,7 @@ The **Plant** table represents a marked plant. Each plant is identified by a uni
 
 The Plant table must specify a [[Location]] object in which it was collected. This Location may be a GPS point (with revelant metadata). In addition to this location, it also may specify a relative position with a local coordinate, which is relative to the Location first point.
 
-The **Collector** table represents collectors for a plant or sample, or additional collectors for a given voucher. The primary collector should be specified as "collector_id" in the Voucher table, instead of in the Voucher_Person table. In the case of plants or samples, there is no such distinction as the primary collector, so only the Collector table is used (TODO: verify!) (TODO: normalize?)
+The **Collector** table represents collectors for a plant, or additional collectors for a given voucher. The primary collector should be specified as "collector_id" in the Voucher table, instead of in the Voucher_Person table. In the case of plants, there is no such distinction as the primary collector, so only the Collector table is used (TODO: verify!) (TODO: normalize?)
 
 Each Voucher may be stored in several [[Herbariums|Auxiliary Objects]]. Each of these storages may generate an identification number, which should be stored in the Herbarium_Voucher table ("número de tombo").
 
