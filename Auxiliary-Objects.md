@@ -1,6 +1,6 @@
 ![Auxiliary model](https://raw.githubusercontent.com/opendatabio/datamodel/master/aux.png)
 
-A **Person** entry represents one person which may or may not be directly involved with the database. It is used to store information about plant and voucher collectors, specialists, and database users. When registering a new person, the system suggests the name abbreviation, but the user is free to change it to better adapt it to the usual abbreviation used by each person. The abbreviation should be unique for one Person. (ATTENTION)
+A **Person** entry represents one person which may or may not be directly involved with the database. It is used to store information about plant and voucher collectors, specialists, and database users. When registering a new person, the system suggests the name abbreviation, but the user is free to change it to better adapt it to the usual abbreviation used by each person. The abbreviation should be unique for one Person. *Data access:* [[full users|Interface-and-data-access]] may register new persons, and edit person details and remove person records that have no associated data.
 
 The Person_Taxon table represents [[taxonomic|Taxon]] groups for which a person is a specialist. The Herbarium foreign key is used to list to which herbarium a person is associated.
 
