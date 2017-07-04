@@ -8,6 +8,6 @@ The **BibReference** table should contain only the bibtex reference, formated as
 
 The importation and update of BibReferences perform checks to ensure that each entry is valid, but the accessor methods return "Invalid" in case a corrupted entry is already stored in the database. Currently, this may happen if the first author name has an escape sequence (such as \'e; see issue #11).
 
-The **Herbarium** object stores basic information about a herbarium, plus the identification code for this herbarium in the Index Herbariorum (http://sweetgum.nybg.org/science/ih/).
+The **Herbarium** object stores basic information about a herbarium, plus the identification code for this herbarium in the Index Herbariorum (http://sweetgum.nybg.org/science/ih/). *Data access:* only [[SuperAdmins|Interface-and-data-access]] can register or remove herbaria.
 
 **Images** are similar to Trait measurements in that they might be associated with all types of objects. It is possible to organize them in tags, such as "leaves" or "seeds" to indicate what are depicted in the image. It is still an open question whether the images will be stored as binary data inside the database, or in the server storage. Some sample tags should be provided on the database seed. TO-DO: the system should allow for more than one person responsible for each Image.
