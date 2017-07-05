@@ -16,4 +16,4 @@ Plots have a special way of reference, as the lat/long coordinate of all vertice
 
 The X, Y, startX and startY columns should be left blank for all Locations except Plots and Subplots, and will be ignored.
 
-*Data access:* [[full users|Interface-and-data-access]] may register new locations, edit locations details and remove locations records that have no associated data.
+*Data access:* [[full users|Interface-and-data-access]] may register new locations, edit locations details and remove locations records that have no associated data. Currently, only GPS points and plots may be removed.
