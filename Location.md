@@ -15,3 +15,5 @@ A plugin may be written for other Location references, such as plants marked wit
 Plots have a special way of reference, as the lat/long coordinate of all vertices may not be known precisely. Thus, plots may include a single GPS point, plus X and Y dimensions. A subplot is a smaller plot inside a marked plot, and must consist of a point marking the start of the subplot, plus X and Y dimensions. If the start of the subplot is not known, it may be stored as a relative position, using the startX and startY columns.
 
 The X, Y, startX and startY columns should be left blank for all Locations except Plots and Subplots, and will be ignored.
+
+*Data access:* [[full users|Interface-and-data-access]] may register new locations, edit locations details and remove locations records that have no associated data.
