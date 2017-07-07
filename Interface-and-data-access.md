@@ -4,6 +4,8 @@ The **User** table stores information about the database users and administrator
 
 The **Project** and **DataSet** tables refer to grouping of [[objects|Core Objects]] or [[Measurements|Trait]], respectively. Each of them has at least one **User** marked as administrator, who has total control over the project. Other users may have partial control over that data. The data pertaining to a Project or Census may have a privacy directive: public access; restricted access (only allowed Users may access it); free access after registering; free access after admin approval. These approvals will be stored in a **DataAccess** table. These objects need to be documented; it is currently unclear how clashing directives should be applied. A census or project may have an associated [[BibReference|Auxiliary Objects]] for citation. An object or measurement may be part of zero, one or more than one projects/censuses.
 
+A [[Taxon]] may be associated with a **Project**, if it refers to an unpublished taxon or a morphotype.
+
 The **UserTranslation** translates user data, such as [[Trait]] names and categories, to other languages.
 
 There should be a structure to store which **Plugins** are installed on a given database and which are the compatible system versions.
