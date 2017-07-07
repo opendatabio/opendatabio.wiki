@@ -1,6 +1,10 @@
 ![Location model](https://raw.githubusercontent.com/opendatabio/datamodel/master/objects.png)
 
-The **Location** table stores data representing real world locations. They may be countries, cities, conservation units, or points in the surface of Earth. These objects are optionally hierarquical, but most units should have a parent. The main exception to this rule are conservation units, which may span several cities or states, and have a different column for pertaining. Thus, one plot (Location) may have as parent a city, and as uc_id the conservation unit where it belongs. The "level" column should indicate the administrative level of the location, if applicable. The administrative levels should be configured **before** importing any data to the database, see the installation guide for details on that.
+The **Location** table stores data representing real world locations. They may be countries, cities, conservation units, or points in the surface of Earth. These objects are optionally hierarquical, but most units should have a parent. The main exception to this rule are conservation units, which may span several cities or states, and have a different column for pertaining. 
+
+Thus, one plot (Location) may have as parent a city, and as uc_id the conservation unit where it belongs. The "level" column should indicate the administrative level of the location, if applicable. The administrative levels should be configured **before** importing any data to the database, see the installation guide for details on that.
+
+A conservation unit location should be stored under the appropriate level - a federal UC should have a country as "parent", a state reserve should have a state as "parent", and so on.
 
 The database seeding should have a list of countries, administrative regions, Brazilian municipalities and conservation units; this will probably be downloaded from www.diva-gis.org.
 
