@@ -14,10 +14,6 @@ DataSets must have some form of associated metadata (see eg. https://ppbio.inpa.
 
 One last thing to notice: database **SuperAdmins** have access to all objects, regardless of project or dataset configuration.
 
-These objects need to be documented; it is currently unclear how clashing directives should be applied. A census or project may have an associated [[BibReference|Auxiliary Objects]] for citation. An object or measurement may be part of zero, one or more than one projects/censuses.
-
-A [[Taxon]] may be associated with a **Project**, if it refers to an unpublished taxon or a morphotype.
-
 The **UserTranslation** translates user data, such as [[Trait]] names and categories, to other languages.
 
 There should be a structure to store which **Plugins** are installed on a given database and which are the compatible system versions.
