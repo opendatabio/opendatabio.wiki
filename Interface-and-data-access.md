@@ -10,7 +10,7 @@ Each [[Plant]] and Voucher must be associated with a project. [[Taxons|Taxon]] m
 
 **DataSets** are groups of [[Measurements|Trait]], and have a similar authorization policy. Each DataSet may have one or more administrators, collaborators and viewers, and the administrator may set the privacy level to public access or restricted to registered users. In case the dataset and project directives clash, the most restrictive is applied.
 
-DataSets must have some form of associated metadata (see eg. https://ppbio.inpa.gov.br/repositorio/dados).
+DataSets must have some form of associated metadata (see eg. https://ppbio.inpa.gov.br/repositorio/dados), and may be related to Tags.
 
 One last thing to notice: database **SuperAdmins** have access to all objects, regardless of project or dataset configuration.
 
