@@ -16,6 +16,6 @@ There should be a provision for including spectral data (one value of reflection
 
 Other than the core facilities of the system, more functionality may be provided as plugins. An extensive documentation will be provided on how to specify a plugin.
 
-A companion R package is also being developed to improve the data import and export routines. The data validation for importing should consider: ignoring whitespace difference; ignoring accents; ignoring case; stemming of words and fuzzy matching, with the later being suggested as edits. It should be allowed to save the import job in any step and returning later with no data loss. (Trimming and 'nulling' can be handled by Laravel, see https://laravel.com/docs/5.4/requests#input-trimming-and-normalization)
+A companion R package is also being developed to improve the data import and export routines. The data validation for importing should consider: ignoring whitespace difference; ignoring accents; ignoring case; stemming of words and fuzzy matching, with the later being suggested as edits. It should be allowed to save the import job in any step and returning later with no data loss. Trimming and 'nulling' are being handled by [[Laravel|https://laravel.com/docs/5.4/requests#input-trimming-and-normalization]]. Fuzzy Matching is being implemented by a longest matching block heuristics, based on Ratcliff & Obershelp (1980) via the [[FuzzyWuzzy|https://github.com/wyndow/fuzzywuzzy]] library. 
 
 Finally, an audit module should be developed to keep the history of editing of each relevant database object.
