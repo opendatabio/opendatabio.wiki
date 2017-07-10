@@ -1,4 +1,5 @@
-![Interface model](https://raw.githubusercontent.com/opendatabio/datamodel/master/interface.png)
+![Interface model](https://raw.githubusercontent.com/opendatabio/datamodel/master/project.png)
+![Interface model 2](https://raw.githubusercontent.com/opendatabio/datamodel/master/dataset.png)
 
 The **User** table stores information about the database users and administrators. Each **User** is associated with a default [[Person|Auxiliary Objects]]. When this user enters new data, this person is used preferentially as the data collector. There are three possible **access levels** for a user: Registered User (the lowest level), Full User and SuperAdmin (the highest level). Generally, registered users have very few permissions, and superadmins have most permissions. Each user is assigned to the registered user level when she registers in the system. After that, a SuperAdmin may promote her to Full User or SuperAdmin. *Data access:* the list of registered users may be seen by Full Users or SuperAdmins. SuperAdmins also have the ability to edit other users and remove them from the database.
 
