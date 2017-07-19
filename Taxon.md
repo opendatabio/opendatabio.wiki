@@ -2,11 +2,13 @@
 
 The general idea behind the taxon model is that is should present tools for easily incorporating valid taxonomic names, with spell checking and added metadata, but allowing for the inclusion of names that are not considered valid (because they are still unpublished, are rare and thus not found in online databases, or because the user disagrees with the validity status of the databases).
 
-In the **Taxon** table, the column "level" represents the taxonomic level (such as order, genera, etc). It should be standardized. The column "parent_id" indicates the parent of this taxon, which may be several levels above it. Check: the parent level should be strictly higher. One special node is the "root" of the taxonomic tree.
+In the **Taxon** table, the column "level" represents the taxonomic level (such as order, genera, etc). It is standardized following the [general rules|http://www.iapt-taxon.org/nomen/main.php?page=art3] by the International Association for Plant Taxonomy, considering Kingdom, Phylum, Class, Order, Family, Tribe, Genus, Species, Variety and Form with added levels for Super- and Sub- divisions of each. The column "parent_id" indicates the parent of this taxon, which may be several levels above it. The parent level should be strictly higher than the taxon level. It is possible to register a taxon without parents (such as a new genus that is still not classified). Other divisions, such as sections, series, infraorders or parvclasses, are not directly supported.
 
-The only exception is the "clade" level, which is not taxonomic. It may represent a set of subspecies, infraspecies, categories, varieties, or morphospecies (which is selected in column "category_id"), or it may represent any larger clade. The parent level checking must be done to ensure that the parent of each valid child of a clade has a strictly higher level.
+The names of the taxonomic levels are translated in the resources/lang/ directory.
 
-In the case that an intermediate level is registered, the system should check and allow the user to register the relevant children. (TODO: clarify)
+It is also possible to register a taxon with the "clade" level, which is not taxonomic. It may represent a set of subspecies, infraspecies, categories, varieties, or morphospecies, or it may represent any larger clade. It is possible to register a clade inside a clade, up to a maximum nesting.
+
+In the case that an intermediate level is registered, the system should check and allow the user to register the relevant children. (TODO: remove)
 
 The name of the taxon should contain only the specific part of name (in case of species, the epithet). There should be a helper to "assemble" the full name from the epithet and its generum name.
 
@@ -21,6 +23,3 @@ There are two distinct columns to help identify the publication (usually a resea
 The database seeds should include a basic classification of plants.
 
 The Person_Taxon table represents taxonomic groups for which a [[Person|Auxiliary Objects]] is a specialist.
-
-TODO: level should be a FK to a detailed table? Maybe taxonomic_category?? Should that table be Translatable? 
-TODO: is it necessary to specify the "type" of clade (infrasp, subsp, etc)? Should all children of a clade be of the same level? (ATTENTION)
