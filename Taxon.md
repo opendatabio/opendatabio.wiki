@@ -23,3 +23,5 @@ There are two distinct columns to help identify the publication (usually a resea
 The database seeds should include a basic classification of plants.
 
 The Person_Taxon table represents taxonomic groups for which a [[Person|Auxiliary Objects]] is a specialist.
+
+*Data access:* [[Full users|Interface-and-data-access]] are able to register new taxons and edit existing records. It is impossible to remove a taxon from the database.
