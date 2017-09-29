@@ -14,6 +14,20 @@ Quick reference:
 
 | Endpoint |  HTTP verb | Description | Specific parameters |
 | --- | --- | --- | --- |
-| taxons | GET | List taxonomic names | `level`, `valid`, `external`, `search` | 
-| taxons | POST | Import taxonomic names | see below | 
-| taxons/{id} | GET | Show a specific taxonomic name | none |
+| `taxons` | `GET` | List taxonomic names | `level`, `valid`, `external`, `search` | 
+| `taxons` | `POST` | Import taxonomic names | see below | 
+| `taxons/{id}` | `GET` | Show a specific taxonomic name | none |
+
+### Taxons
+The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is getting a list of registered taxonomic names, or importing new taxonomic names.
+
+- Possible fields: id - database id; name - [[specific name|Taxon]], eg epithet for a species name; fullname - full taxonomic name (eg, including genus name and epithet for species name); level - numeric value for taxonomic level (0 for kingdom, 210 for species); levelName - name of the taxonomic level; valid - 1 for valid names, 0 for invalid names; authorSimple - unified author name; bibreferenceSimple - unified bibliographic reference; externalrefs - external references (see GET parameters below); others.
+
+- `GET` parameters: 
+- - `level=number` return only taxons for the specified level
+- - `valid=1` return only valid names
+- - `external=1` return the Tropicos, IPNI and Mycobank reference numbers. Set `externalrefs` in the field list to return them!
+- - `search=string` returns only taxons matching the search string.
+
+- `POST` format:
+The data to be imported must be in the request body, formated as JSON. 
