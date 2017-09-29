@@ -1,4 +1,5 @@
-# Endpoints and parameters (v0 - unstable API version)
+# Endpoints and parameters 
+## v0 - unstable API version
 
 All application endpoints accept the common parameters, described below. They may also accept specific parameters.
 
