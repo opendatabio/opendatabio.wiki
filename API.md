@@ -25,7 +25,7 @@ It can also be sent from the R client, using:
 odb_get_taxons(list(valid=1))
 ```
 
-For a full documentation of the API endpoints and parameters, check [API v0 endpoints].
+For a full documentation of the API endpoints and parameters, check [[API v0 endpoints]].
 
 ## API versions
 
