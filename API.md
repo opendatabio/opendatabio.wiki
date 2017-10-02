@@ -8,7 +8,7 @@ A [client for this API](https://github.com/opendatabio/opendatabio-r) is being d
 
 A simple call to the OpenDataBio API has four independent pieces: the HTTP verb, the base URL, the endpoint and zero or more request parameters. 
 
-- The HTTP verb is one of `GET`, `POST`, `PUT`, `DELETE`, etc, and is related to the action that you want to accomplish. Currently, only `GET` and `POST` verbs are allowed, for querying the database and importing data, respectively. If you need to update or delete a record, please visit the web interface. The R client has functions for generating `GET` and `POST` requests, such as `odb_get_taxons()` and `odb_post_taxons()`.
+- The HTTP verb is one of `GET`, `POST`, `PUT`, `DELETE`, etc, and is related to the action that you want to accomplish. Currently, only `GET` and `POST` verbs are allowed, for querying the database and importing data, respectively. If you need to update or delete a record, please visit the web interface. The R client has functions for generating `GET` and `POST` requests, such as `odb_get_taxons()` and `odb_import_taxons()`.
 
 - The base URL is the URL used to access your OpenDataBio server, plus "/api/". For the OpenDataBio development server, that means <http://opendatabio.ib.usp.br/opendatabio/api/>
 
@@ -42,3 +42,13 @@ Authentication is done using an API token, that can be found in the "API" menu o
 ```R
 cfg = odb_config(token="your-token-here")
 ```
+
+## Possible errors
+
+This should be an extensive list of error codes that you can receive while using the API. If you receive any other error code, please file a [bug report](https://github.com/opendatabio/opendatabio/issues)!
+
+- Error 401 - Unauthenticated. Currently not implemented. You may receive this error if you attempt to access some protected resources but didn't provide an API token.
+- Error 403 - Unauthorized. You may receive this error if you attempt to import or edit some protected resources, and either didn't provide an API token or your user does not have enough privileges.
+- Error 404 - The resource you attempted to see is not available. Note that you *can* receive this code if your user is not allowed to see a given resource.
+- Error 429 - Too many attempts. Wait one minute and try again.
+- Error 500 - Internal server error. This indicates a problem with the server code. Please file a [bug report](https://github.com/opendatabio/opendatabio/issues) with details of your request.
