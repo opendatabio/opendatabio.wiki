@@ -15,9 +15,9 @@ Quick reference:
 | Endpoint |  HTTP verb | Description | Specific parameters |
 | --- | --- | --- | --- |
 | `/` | `GET` | Test your access | none | 
-| `taxons` | `GET` | List taxonomic names | `level`, `valid`, `external`, `search` | 
+| `taxons` | `GET` | List taxonomic names | `id`, `level`, `valid`, `external`, `search` | 
 | `taxons` | `POST` | Import taxonomic names | see below | 
-| `jobs` | `GET` | List user jobs | `status` | 
+| `jobs` | `GET` | List user jobs | `id`, `status` | 
 
 ### Test
 The test endpoint may be used to perform connection tests. It returns a "Success" message and the identity of the logged in user.
@@ -28,6 +28,7 @@ The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is g
 - Possible fields: id - database id; name - [[specific name|Taxon]], eg epithet for a species name; fullname - full taxonomic name (eg, including genus name and epithet for species name); level - numeric value for taxonomic level (0 for kingdom, 210 for species); levelName - name of the taxonomic level; valid - 1 for valid names, 0 for invalid names; authorSimple - unified author name; bibreferenceSimple - unified bibliographic reference; externalrefs - external references (see GET parameters below); others.
 
 - `GET` parameters: 
+- - `id=number` return only the specified taxon
 - - `level=number` return only taxons for the specified level
 - - `valid=1` return only valid names
 - - `external=1` return the Tropicos, IPNI and Mycobank reference numbers. Set `externalrefs` in the field list to return them!
