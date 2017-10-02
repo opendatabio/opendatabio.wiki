@@ -6,7 +6,7 @@ All application endpoints accept the common parameters, described below. They ma
 ## Common parameters
 
 - `limit`: the maximum number of items that should be returned. Example: api/taxons?limit=10
-- `fields`: the fields that should be returned in each object. Note that the order in which fields are specified is ignored. See specific documentation for the fields supported by each endpoint. There are two special words for the fields parameters: "simple" (default), which returns a reasonable collection of fields, and "all", which returns all fields. `fields=all` should be used with care, as it may return sub-objects for each object.
+- `fields`: the fields that should be returned in each object. Note that the order in which fields are specified is ignored. See specific documentation for the fields supported by each endpoint. There are two special words for the fields parameters: "simple" (default), which returns a reasonable collection of fields, and "all", which returns all fields. `fields=all` should be used with care, as it may return sub-objects for each object. Most objects accept the `created_at` and `updated_at` fields, which return dates.
 
 ## Endpoints
 
@@ -14,9 +14,13 @@ Quick reference:
 
 | Endpoint |  HTTP verb | Description | Specific parameters |
 | --- | --- | --- | --- |
+| `/` | `GET` | Test your access | none | 
 | `taxons` | `GET` | List taxonomic names | `level`, `valid`, `external`, `search` | 
 | `taxons` | `POST` | Import taxonomic names | see below | 
-| `taxons/{id}` | `GET` | Show a specific taxonomic name | none |
+| `jobs` | `GET` | List user jobs | `status` | 
+
+### Test
+The test endpoint may be used to perform connection tests. It returns a "Success" message and the identity of the logged in user.
 
 ### Taxons
 The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is getting a list of registered taxonomic names, or importing new taxonomic names.
@@ -30,4 +34,13 @@ The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is g
 - - `search=string` returns only taxons matching the search string.
 
 - `POST` format:
-The data to be imported must be in the request body, formated as JSON. 
+The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. The only strictly required field is the taxon 'name'.
+
+### Jobs
+The `jobs` endpoints interact with the [[UserJob|Interface-and-data-access]] table. Their basic usage is getting a list of submitted data import jobs, along with a status message and logs.
+
+- Possible fields: id - database id; status - the status of the job: "Submitted", "Processing", "Success", "Failed" or "Cancelled"; `dispatcher` - the type of the job, eg, ImportTaxons; `log` - the job log messages, usually indicating whether the resources were successfuly imported, or whether errors occurred; others.
+
+- `GET` parameters: 
+- - `status=string` return only jobs for the specified status
+- - `id=number` return only the specified job
