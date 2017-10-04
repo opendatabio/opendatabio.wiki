@@ -17,6 +17,7 @@ Quick reference:
 | `/` | `GET` | Test your access | none | 
 | `taxons` | `GET` | List taxonomic names | `id`, `level`, `valid`, `external`, `search` | 
 | `taxons` | `POST` | Import taxonomic names | see below | 
+| `locations` | `GET` | List locations | `id`, `adm_level`, `search` | 
 | `jobs` | `GET` | List user jobs | `id`, `status` | 
 
 ### Test
@@ -35,6 +36,18 @@ The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is g
 - - `search=string` returns only taxons matching the search string.
 
 - `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `name` - taxon full name, `level` - may be the numeric id or a string describing the level (eg, 180 or "genus"); `parent_name` - the taxon's parent full name, `bibreference` - the bibliographic reference in which the taxon was published; `author` - the taxon author's name; `valid` - boolean, true if this taxon name is valid; `mobot` - Tropicos.org id for this taxon; `ipni` - IPNI id for this taxon.
+
+### Locations
+The `locations` endpoints interact with the [[Location]] table. Their basic usage is getting a list of registered countries, cities, plots, etc, or importing new locations.
+
+- Possible fields: id - database id; name - location name; fullname - name including all parents (eg, Brazil > São Paulo > Sorocaba); adm_level - numeric value for administrative level (0 for countries, etc); levelName - name of the administrative level; geom - WKT representation of the location; others.
+
+- `GET` parameters: 
+- - `id=number` return only the specified location
+- - `adm_level=number` return only locations for the specified level
+- - `search=string` returns only locations whose name matches the search string.
+
+- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: TODO.
 
 ### Jobs
 The `jobs` endpoints interact with the [[UserJob|Interface-and-data-access]] table. Their basic usage is getting a list of submitted data import jobs, along with a status message and logs.
