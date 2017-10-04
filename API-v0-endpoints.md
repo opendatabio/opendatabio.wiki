@@ -34,8 +34,7 @@ The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is g
 - - `external=1` return the Tropicos, IPNI and Mycobank reference numbers. Set `externalrefs` in the field list to return them!
 - - `search=string` returns only taxons matching the search string.
 
-- `POST` format:
-The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. The only strictly required field is the taxon 'name'.
+- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `name` - taxon full name, `level` - may be the numeric id or a string describing the level (eg, 180 or "genus"); `parent_name` - the taxon's parent full name, `bibreference` - the bibliographic reference in which the taxon was published; `author` - the taxon author's name; `valid` - boolean, true if this taxon name is valid; `mobot` - Tropicos.org id for this taxon; `ipni` - IPNI id for this taxon.
 
 ### Jobs
 The `jobs` endpoints interact with the [[UserJob|Interface-and-data-access]] table. Their basic usage is getting a list of submitted data import jobs, along with a status message and logs.
