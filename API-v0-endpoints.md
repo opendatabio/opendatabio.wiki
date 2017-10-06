@@ -1,12 +1,12 @@
 # Endpoints and parameters 
 ## v0 - unstable API version
-
-All application endpoints accept the common parameters, described below. They may also accept specific parameters.
-
 ## Common parameters
 
+All application endpoints accept the common parameters, described below. They may also accept specific parameters detailed below. Note that most conditions are combined with an "AND" operator.
+
+- `id=number` return only the specified resource. This can be a list joined by commas. Example: api/locations?id=1,50,124
 - `limit`: the maximum number of items that should be returned. Example: api/taxons?limit=10
-- `fields`: the fields that should be returned in each object. Note that the order in which fields are specified is ignored. See specific documentation for the fields supported by each endpoint. There are two special words for the fields parameters: "simple" (default), which returns a reasonable collection of fields, and "all", which returns all fields. `fields=all` should be used with care, as it may return sub-objects for each object. Most objects accept the `created_at` and `updated_at` fields, which return dates.
+- `fields`: the fields that should be returned in each object. This can be a list joined by commas. Note that the order in which fields are specified is ignored. See specific documentation for the fields supported by each endpoint. There are two special words for the fields parameters: "simple" (default), which returns a reasonable collection of fields, and "all", which returns all fields. `fields=all` should be used with care, as it may return sub-objects for each object. Most objects accept the `created_at` and `updated_at` fields, which return dates. Example: api/taxons?fields=id,fullname,valid
 
 ## Endpoints
 
@@ -15,11 +15,11 @@ Quick reference:
 | Endpoint |  HTTP verb | Description | Specific parameters |
 | --- | --- | --- | --- |
 | `/` | `GET` | Test your access | none | 
-| `taxons` | `GET` | List taxonomic names | `id`, `level`, `valid`, `external`, `search` | 
+| `taxons` | `GET` | List taxonomic names | `level`, `valid`, `external`, `search` | 
 | `taxons` | `POST` | Import taxonomic names | see below | 
-| `locations` | `GET` | List locations | `id`, `adm_level`, `search` | 
+| `locations` | `GET` | List locations | `adm_level`, `search` | 
 | `locations` | `POST` | Import locations | see below | 
-| `jobs` | `GET` | List user jobs | `id`, `status` | 
+| `jobs` | `GET` | List user jobs | `status` | 
 
 ### Test
 The test endpoint may be used to perform connection tests. It returns a "Success" message and the identity of the logged in user.
@@ -30,7 +30,6 @@ The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is g
 - Possible fields: id - database id; name - [[specific name|Taxon]], eg epithet for a species name; fullname - full taxonomic name (eg, including genus name and epithet for species name); level - numeric value for taxonomic level (0 for kingdom, 210 for species); levelName - name of the taxonomic level; valid - 1 for valid names, 0 for invalid names; authorSimple - unified author name; bibreferenceSimple - unified bibliographic reference; externalrefs - external references (see GET parameters below); others.
 
 - `GET` parameters: 
-- - `id=number` return only the specified taxon
 - - `level=number` return only taxons for the specified level
 - - `valid=1` return only valid names
 - - `external=1` return the Tropicos, IPNI and Mycobank reference numbers. Set `externalrefs` in the field list to return them!
@@ -44,7 +43,6 @@ The `locations` endpoints interact with the [[Location]] table. Their basic usag
 - Possible fields: id - database id; name - location name; fullname - name including all parents (eg, Brazil > São Paulo > Sorocaba); adm_level - numeric value for administrative level (0 for countries, etc); levelName - name of the administrative level; geom - WKT representation of the location; others.
 
 - `GET` parameters: 
-- - `id=number` return only the specified location
 - - `adm_level=number` return only locations for the specified level
 - - `search=string` returns only locations whose name matches the search string.
 
@@ -57,4 +55,3 @@ The `jobs` endpoints interact with the [[UserJob|Interface-and-data-access]] tab
 
 - `GET` parameters: 
 - - `status=string` return only jobs for the specified status
-- - `id=number` return only the specified job
