@@ -48,7 +48,7 @@ The `locations` endpoints interact with the [[Location]] table. Their basic usag
 - - `adm_level=number` return only locations for the specified level
 - - `search=string` returns only locations whose name matches the search string.
 
-- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `name` - the location name; `altitude`; `datum`; `adm_level` - must be numeric (0 for countries, 1 for states, and so on, 99 for conservation units, 100 for plots or subplots, 101 for transects, 999 for points); `parent`    and either `geom` for a WKT representation of the geometry, or `x` and `y` for latitude and longitude in decimal degrees (use negative numbers for south/west).
+- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `name` - the location name; `altitude`; `datum`; `adm_level` - must be numeric (0 for countries, 1 for states, and so on, 99 for conservation units, 100 for plots or subplots, 101 for transects, 999 for points); `parent`    and either `geom` for a WKT representation of the geometry, or `x` and `y` for latitude and longitude in decimal degrees (use negative numbers for south/west). Notice that if no parent/uc is given, the importation process will attempt to guess them. If you want this fields to remain blank, pass them as 0.
 
 ### Jobs
 The `jobs` endpoints interact with the [[UserJob|Interface-and-data-access]] table. Their basic usage is getting a list of submitted data import jobs, along with a status message and logs.
