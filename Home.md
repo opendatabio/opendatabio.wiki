@@ -18,14 +18,6 @@ Other than the core facilities of the system, more functionality may be provided
 
 A companion R package is also being developed to improve the data import and export routines. The data validation for importing should consider: ignoring whitespace difference; ignoring accents; ignoring case; stemming of words and fuzzy matching, with the later being suggested as edits. It should be allowed to save the import job in any step and returning later with no data loss. Trimming and 'nulling' are being handled by [[Laravel|https://laravel.com/docs/5.4/requests#input-trimming-and-normalization]]. Fuzzy Matching is being implemented by a longest matching block heuristics, based on Ratcliff & Obershelp (1980) via the [[FuzzyWuzzy|https://github.com/wyndow/fuzzywuzzy]] library. 
 
-# opendatabio
-A modern system for storing and retrieving plant data - floristics, ecology and monitoring.
-
-This project improves and reimplements code from the Duckewiki project. Duckewiki is a tribute to Adolpho Ducke,
-one of the greatest Amazon botanists, and Dokuwiki, an inspiring wiki platform.
-
-A companion R package is being developed [here](https://github.com/opendatabio/opendatabio-r).
-
 ## Authors
 
 **Coordinator:** 
