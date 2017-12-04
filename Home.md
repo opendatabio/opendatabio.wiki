@@ -1,4 +1,4 @@
-The Opendatabio project aims to provide a flexible but robust framework for storing, analysing and exporting biological data. It is specially focused on plant biology, but it can also be used for other taxons as well. The main features of this database include the ability to define arbitrary [[Traits|Trait]] that can be measured on individual marked plants. These traits may then be used to analyse these plants and generate reports. You can check the full [[Data Model]] specification.
+The OpenDatabBio project aims to provide a flexible but robust framework for storing, analyzing and exporting biological data. It is specially focused on plant biology, but it can also be used for other taxa. The main features of this database include the ability to define custom [[Traits|Trait]] that can be measured on individual marked plants, herbarium specimens, taxonomic entities and localities. Data can be organized in Datasets and Projects, and have different types of users and data access permissions.  Tools to data management, exports and imports, are provided along with a R package and API services. You can check the full [[Data Model]] specification.
 
 The code and documentation are being written in English to expand the possibilities of cooperation with other research groups, but the interface should be translatable to other languages, most notably Portuguese and Spanish.
 
@@ -18,4 +18,22 @@ Other than the core facilities of the system, more functionality may be provided
 
 A companion R package is also being developed to improve the data import and export routines. The data validation for importing should consider: ignoring whitespace difference; ignoring accents; ignoring case; stemming of words and fuzzy matching, with the later being suggested as edits. It should be allowed to save the import job in any step and returning later with no data loss. Trimming and 'nulling' are being handled by [[Laravel|https://laravel.com/docs/5.4/requests#input-trimming-and-normalization]]. Fuzzy Matching is being implemented by a longest matching block heuristics, based on Ratcliff & Obershelp (1980) via the [[FuzzyWuzzy|https://github.com/wyndow/fuzzywuzzy]] library. 
 
-Finally, an audit module should be developed to keep the history of editing of each relevant database object.
+# opendatabio
+A modern system for storing and retrieving plant data - floristics, ecology and monitoring.
+
+This project improves and reimplements code from the Duckewiki project. Duckewiki is a tribute to Adolpho Ducke,
+one of the greatest Amazon botanists, and Dokuwiki, an inspiring wiki platform.
+
+A companion R package is being developed [here](https://github.com/opendatabio/opendatabio-r).
+
+## Authors
+
+**Coordinator:** 
+- Alberto Vicentini (vicentini.beto@gmail.com, alberto.vicentini@inpa.gov.br) - Instituto Nacional de Pesquisas da Amazônia ([INPA](http://portal.inpa.gov.br/)), Manaus, Brazil
+
+**Collaborators:**
+- Andre Chalom (andrechalom@gmail.com) - Main developer 
+- Alexandre Adalardo de Oliveira (adalardo@usp.br) - Universidade de São Paulo (USP), Instituto de Biociências ([IB-USP](http://www.ib.usp.br/en/))
+
+## Funding & Support
+This project has received support from [Natura Campus](http://www.naturacampus.com.br/cs/naturacampus/home).
