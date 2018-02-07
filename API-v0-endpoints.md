@@ -40,7 +40,7 @@ The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is g
 ### Locations
 The `locations` endpoints interact with the [[Location]] table. Their basic usage is getting a list of registered countries, cities, plots, etc, or importing new locations.
 
-- Possible fields: id - database id; name - location name; fullname - name including all parents (eg, Brazil > São Paulo > Sorocaba); adm_level - numeric value for administrative level (0 for countries, etc); levelName - name of the administrative level; geom - WKT representation of the location; others.
+- Possible fields: id - database id; name - location name; fullname - name including all parents (eg, Brazil > São Paulo > Sorocaba); adm_level - numeric value for administrative level (0 for countries, etc); levelName - name of the administrative level; geom - [WKT](https://en.wikipedia.org/wiki/Well-known_text) representation of the location; others.
 
 - `GET` parameters: 
 - - `adm_level=number` return only locations for the specified level
