@@ -5,7 +5,7 @@
 All application endpoints accept the common parameters, described below. They may also accept specific parameters detailed below. Note that most conditions are combined with an "AND" operator.
 
 - `id=number` return only the specified resource. This can be a list joined by commas. Example: api/locations?id=1,50,124
-- `limit`: the maximum number of items that should be returned. Example: api/taxons?limit=10
+- `limit`: the maximum number of items that should be returned (must be greater than 0). Example: api/taxons?limit=10
 - `fields`: the fields that should be returned in each object. This can be a list joined by commas. Note that the order in which fields are specified is ignored. See specific documentation for the fields supported by each endpoint. There are two special words for the fields parameters: "simple" (default), which returns a reasonable collection of fields, and "all", which returns all fields. `fields=all` should be used with care, as it may return sub-objects for each object. Most objects accept the `created_at` and `updated_at` fields, which return dates. Example: api/taxons?fields=id,fullname,valid
 
 ## Endpoints
