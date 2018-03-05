@@ -14,12 +14,14 @@ Quick reference:
 
 | Endpoint |  HTTP verb | Description | Specific parameters |
 | --- | --- | --- | --- |
-| `/` | `GET` | Test your access | none | 
-| `taxons` | `GET` | List taxonomic names | `level`, `valid`, `external`, `search` | 
-| `taxons` | `POST` | Import taxonomic names | see below | 
-| `locations` | `GET` | List locations | `adm_level`, `search` | 
-| `locations` | `POST` | Import locations | see below | 
-| `jobs` | `GET` | List user jobs | `status` | 
+| `/` | `GET` | Tests your access | none | 
+| `taxons` | `GET` | Lists taxonomic names | `level`, `valid`, `external`, `search` | 
+| `taxons` | `POST` | Imports taxonomic names | see below | 
+| `locations` | `GET` | Lists locations | `adm_level`, `search` | 
+| `locations` | `POST` | Imports locations | see below | 
+| `jobs` | `GET` | Lists user jobs | `status` | 
+| `persons` | `GET` | Lists registered people | `search` | 
+| `persons` | `POST` | Imports a list of people | see below | 
 
 ### Test
 The test endpoint may be used to perform connection tests. It returns a "Success" message and the identity of the logged in user.
@@ -57,3 +59,13 @@ The `jobs` endpoints interact with the [[UserJob|Interface-and-data-access]] tab
 
 - `GET` parameters: 
 - - `status=string` return only jobs for the specified status
+
+### People
+The `persons` endpoints interact with the [[Person|Auxiliary-Objects]] table. Their basic usage is getting a list of registered people (plant and sample collectors, specialists or database users), with full name, abbreviation and e-mail.
+
+- Possible fields: id - database id; full_name - full name of the person; abbreviation - name abbreviation used by the person; email - registered email address; institution - registered institution; herbarium - name of the herbarium this person is associated with; specialist - list the taxons (if any) for which this person is a specialist.
+
+- `GET` parameters: 
+- - `search=string` return people whose name, abbreviation or e-mail matches the specified string
+
+- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `full_name` - person full name, `abbreviation` - abbreviated name, as used by the person (if left blank, a standard abbreviation will be generated); `email` - an email address, `institution` - to which institution this person is associated; `herbarium` - name or acronym of the herbarium to which this person is associated.
