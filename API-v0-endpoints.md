@@ -15,9 +15,9 @@ Quick reference:
 | Endpoint |  HTTP verb | Description | Specific parameters |
 | --- | --- | --- | --- |
 | `/` | `GET` | Tests your access | none | 
-| `taxons` | `GET` | Lists taxonomic names | `level`, `valid`, `external`, `search` | 
+| `taxons` | `GET` | Lists taxonomic names | `level`, `valid`, `external`, `search`, `root` | 
 | `taxons` | `POST` | Imports taxonomic names | see below | 
-| `locations` | `GET` | Lists locations | `adm_level`, `search` | 
+| `locations` | `GET` | Lists locations | `adm_level`, `search`, `root` | 
 | `locations` | `POST` | Imports locations | see below | 
 | `jobs` | `GET` | Lists user jobs | `status` | 
 | `persons` | `GET` | Lists registered people | `search` | 
@@ -36,6 +36,8 @@ The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is g
 - - `valid=1` return only valid names
 - - `external=1` return the Tropicos, IPNI and Mycobank reference numbers. Set `externalrefs` in the field list to return them!
 - - `search=string` returns only taxons matching the search string.
+- - `root=number` returns the taxon for the specified id along with all of its descendents
+- - Notice that `id`, `search` and `root` should not be combined.
 
 - `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `name` - taxon full name, `level` - may be the numeric id or a string describing the level (eg, 180 or "genus"); `parent_name` - the taxon's parent full name, `bibreference` - the bibliographic reference in which the taxon was published; `author` - the taxon author's name; `valid` - boolean, true if this taxon name is valid; `mobot` - Tropicos.org id for this taxon; `ipni` - IPNI id for this taxon.
 
@@ -47,6 +49,8 @@ The `locations` endpoints interact with the [[Location]] table. Their basic usag
 - `GET` parameters: 
 - - `adm_level=number` return only locations for the specified level
 - - `search=string` returns only locations whose name matches the search string.
+- - `root=number` returns the location for the specified id along with all of its descendents
+- - Notice that `id`, `search` and `root` should not be combined.
 
 - `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `name` - the location name; `altitude`; `datum`; `adm_level` - must be numeric (0 for countries, 1 for states, and so on, 99 for conservation units, 100 for plots or subplots, 101 for transects, 999 for points); `parent`; `uc`; `notes`; plot dimensions `x`, `y`, `startx` and `starty`; and either `geom` for a WKT representation of the geometry, or `lat` and `long` for latitude and longitude in decimal degrees (use negative numbers for south/west). Notice that if no parent/uc is given, the importation process will attempt to guess them. If you want this fields to remain blank, pass them as 0.
 
@@ -63,7 +67,7 @@ The `jobs` endpoints interact with the [[UserJob|Interface-and-data-access]] tab
 ### People
 The `persons` endpoints interact with the [[Person|Auxiliary-Objects]] table. Their basic usage is getting a list of registered people (plant and sample collectors, specialists or database users), with full name, abbreviation and e-mail.
 
-- Possible fields: id - database id; full_name - full name of the person; abbreviation - name abbreviation used by the person; email - registered email address; institution - registered institution; herbarium - name of the herbarium this person is associated with; specialist - list the taxons (if any) for which this person is a specialist.
+- Possible fields: id - database id; full_name - full name of the person; abbreviation - name abbreviation used by the person; email - registered email address; institution - registered institution; herbarium - name of the herbarium this person is associated with.
 
 - `GET` parameters: 
 - - `search=string` return people whose name, abbreviation or e-mail matches the specified string
