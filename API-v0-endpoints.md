@@ -22,6 +22,8 @@ Quick reference:
 | `jobs` | `GET` | Lists user jobs | `status` | 
 | `persons` | `GET` | Lists registered people | `search` | 
 | `persons` | `POST` | Imports a list of people | see below | 
+| `plants` | `GET` | Lists registered plants | `taxon`, `location`, `project` | 
+| `plants` | `POST` | Imports a list of plants | see below | 
 
 ### Test
 The test endpoint may be used to perform connection tests. It returns a "Success" message and the identity of the logged in user.
@@ -73,3 +75,16 @@ The `persons` endpoints interact with the [[Person|Auxiliary-Objects]] table. Th
 - - `search=string` return people whose name, abbreviation or e-mail matches the specified string
 
 - `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `full_name` - person full name, `abbreviation` - abbreviated name, as used by the person (if left blank, a standard abbreviation will be generated); `email` - an email address, `institution` - to which institution this person is associated; `herbarium` - name or acronym of the herbarium to which this person is associated.
+
+### Plants
+The `plants` endpoints interact with the [[Plant]] table. Their basic usage is getting a list of marked plants, or import new ones.
+
+- Possible fields: id - database id; tag - plant tag; fullname - location name and tag; taxonName - taxon name or "Unidentified"; location_id - id of the location; date - date in which the plant was marked; project - name of the project to which this plant belongs; x, y, angle, distance - position relative to the location initial marker; others.
+
+- `GET` parameters: 
+- - `taxon=mixed` return only plants for the required taxons.
+- - `location=mixed` returns only plants for the required locations.
+- - `project=mixed` returns only the plants for the required project.
+- - Notice that all search fields (taxon, location and project) may be specified as names (eg, "taxon=Euterpe edulis") or as database ids. If a list is specified for one of these fields, all items of the list must be of the same type
+
+- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `location` - the location name or id; `tag`; `project` - name or id; `date`; `notes`; `tagging_team` - names or ids of the tagging team, may be a list; `taxon` - name or id; `identifier` - name or id of the person responsible for identification; `modifier` - modifier for the identification, such as "c.f."; `identification_notes`; `identification_based_on_herbarium` - herbarium name or id; `herbarium_code` - only fill if `identification_based_on_herbarium` is present; `relative_position` - position relative to the location; either `geom` for a WKT representation of the geometry, or `lat` and `long` for latitude and longitude in decimal degrees (use negative numbers for south/west).
