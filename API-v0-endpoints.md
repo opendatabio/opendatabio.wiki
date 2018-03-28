@@ -8,6 +8,8 @@ All application endpoints accept the common parameters, described below. They ma
 - `limit`: the maximum number of items that should be returned (must be greater than 0). Example: api/taxons?limit=10
 - `fields`: the fields that should be returned in each object. This can be a list joined by commas. Note that the order in which fields are specified is ignored. See specific documentation for the fields supported by each endpoint. There are two special words for the fields parameters: "simple" (default), which returns a reasonable collection of fields, and "all", which returns all fields. `fields=all` should be used with care, as it may return sub-objects for each object. Most objects accept the `created_at` and `updated_at` fields, which return dates. Example: api/taxons?fields=id,fullname,valid
 
+- Notice that some parameters accept an asterisk as wildcard, so "api/taxons?name=Euterpe" will return taxons with name exactly as "Euterpe", while "api/taxons?name=Eut*" will return names starting with "Eut".
+
 ## Endpoints
 
 Quick reference:
@@ -15,12 +17,12 @@ Quick reference:
 | Endpoint |  HTTP verb | Description | Specific parameters |
 | --- | --- | --- | --- |
 | `/` | `GET` | Tests your access | none | 
-| `taxons` | `GET` | Lists taxonomic names | `level`, `valid`, `external`, `search`, `root` | 
+| `taxons` | `GET` | Lists taxonomic names | `level`, `valid`, `external`, `name`, `root` | 
 | `taxons` | `POST` | Imports taxonomic names | see below | 
-| `locations` | `GET` | Lists locations | `adm_level`, `search`, `root` | 
+| `locations` | `GET` | Lists locations | `adm_level`, `name`, `root` | 
 | `locations` | `POST` | Imports locations | see below | 
 | `jobs` | `GET` | Lists user jobs | `status` | 
-| `persons` | `GET` | Lists registered people | `search` | 
+| `persons` | `GET` | Lists registered people | `search`, `name`, `abbrev`, `email` | 
 | `persons` | `POST` | Imports a list of people | see below | 
 | `plants` | `GET` | Lists registered plants | `taxon`, `location`, `project` | 
 | `plants` | `POST` | Imports a list of plants | see below | 
@@ -37,7 +39,7 @@ The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is g
 - - `level=number` return only taxons for the specified level
 - - `valid=1` return only valid names
 - - `external=1` return the Tropicos, IPNI and Mycobank reference numbers. Set `externalrefs` in the field list to return them!
-- - `search=string` returns only taxons matching the search string.
+- - `name=string` returns only taxons matching the search string. You may use asterisk as a wildcard.
 - - `root=number` returns the taxon for the specified id along with all of its descendents
 - - Notice that `id`, `search` and `root` should not be combined.
 
@@ -50,7 +52,7 @@ The `locations` endpoints interact with the [[Location]] table. Their basic usag
 
 - `GET` parameters: 
 - - `adm_level=number` return only locations for the specified level
-- - `search=string` returns only locations whose name matches the search string.
+- - `name=string` returns only locations whose name matches the search string. You may use asterisk as a wildcard.
 - - `parent_id=list` returns the locations for which the direct parent is in the list (ex: parent_id=2,3)
 - - `root=number` returns the location for the specified id along with all of its descendents
 - - Notice that `id`, `search`, `parent` and `root` should probably not be combined.
@@ -73,7 +75,10 @@ The `persons` endpoints interact with the [[Person|Auxiliary-Objects]] table. Th
 - Possible fields: id - database id; full_name - full name of the person; abbreviation - name abbreviation used by the person; email - registered email address; institution - registered institution; herbarium - name of the herbarium this person is associated with.
 
 - `GET` parameters: 
-- - `search=string` return people whose name, abbreviation or e-mail matches the specified string
+- - `name=string` return people whose name matches the specified string. You may use asterisk as a wildcard.
+- - `abbrev=string` return people whose abbreviation matches the specified string. You may use asterisk as a wildcard.
+- - `email=string` return people whose e-mail matches the specified string. You may use asterisk as a wildcard.
+- - `search=string` return people whose name, abbreviation or e-mail matches the specified string. You may use asterisk as a wildcard.
 
 - `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `full_name` - person full name, `abbreviation` - abbreviated name, as used by the person (if left blank, a standard abbreviation will be generated); `email` - an email address, `institution` - to which institution this person is associated; `herbarium` - name or acronym of the herbarium to which this person is associated.
 
