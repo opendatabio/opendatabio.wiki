@@ -26,6 +26,7 @@ Quick reference:
 | `persons` | `POST` | Imports a list of people | see below | 
 | `plants` | `GET` | Lists registered plants | `taxon`, `location`, `project` | 
 | `plants` | `POST` | Imports a list of plants | see below | 
+| `vouchers` | `GET` | Lists registered vouchers | `number`, `plant`, `location`, `collector`, `taxon`, `project` | 
 
 ### Test
 The test endpoint may be used to perform connection tests. It returns a "Success" message and the identity of the logged in user.
@@ -94,3 +95,17 @@ The `plants` endpoints interact with the [[Plant]] table. Their basic usage is g
 - - Notice that all search fields (taxon, location and project) may be specified as names (eg, "taxon=Euterpe edulis") or as database ids. If a list is specified for one of these fields, all items of the list must be of the same type
 
 - `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `location` - the location name or id; `tag`; `project` - name or id; `date`; `notes`; `tagging_team` - names or ids of the tagging team, may be a list; `taxon` - name or id; `identifier` - name or id of the person responsible for identification; `modifier` - modifier for the identification, such as "c.f."; `identification_notes`; `identification_based_on_herbarium` - herbarium name or id; `herbarium_code` - only fill if `identification_based_on_herbarium` is present; `relative_position` - position relative to the location; either `geom` for a WKT representation of the geometry, or `lat` and `long` for latitude and longitude in decimal degrees (use negative numbers for south/west).
+
+### Vouchers
+The `vouchers` endpoints interact with the [[Voucher]] table. Their basic usage is getting a list of vouchers.
+
+- Possible fields: id - database id; number - voucher number; fullname - main collector abbreviation and voucher number; parent_type - type of the parent that can be plant or location; parent_id - id of these parent; person_id - id of the main collector; project_id - id of the project; taxonName - taxon name; date - date in which the voucher is collected; others.
+
+- `GET` parameters: 
+- - `number=string` returns only vouchers with the required number.
+- - `collector=mixed` returns only vouchers with the required main collector.
+- - `project=mixed` returns only the vouchers for the required project.
+- - `location=mixed` returns only vouchers for the required locations. If `plant` is not requested, it returns only vouchers that has this location as parent. To obtain vouchers of any plant collected at the location add `plant=*` into the request.
+- - `plant=mixed` returns only vouchers for the required plants as parent. If `location` is requested, this field is interpreted as `plant_tag` and combined with `location` to identify the parents. Otherwise, this field is interpreted as id's of plants. A special case is `plant=*` without location, that means vouchers with any plant as parent.
+- - `taxon=mixed` returns only vouchers for the required taxons. This could be either vouchers referred as parent of the required taxon or vouchers of plants of the required taxons.
+- - Notice that some search fields (taxon, location, project and collector) may be specified as names - abbreviation in the case of collector - (eg, "taxon=Euterpe edulis") or as database ids. If a list is specified for one of these fields, all items of the list must be of the same type.
