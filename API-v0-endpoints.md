@@ -97,7 +97,7 @@ The `plants` endpoints interact with the [[Plant]] table. Their basic usage is g
 - `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `location` - the location name or id; `tag`; `project` - name or id; `date`; `notes`; `tagging_team` - names or ids of the tagging team, may be a list; `taxon` - name or id; `identifier` - name or id of the person responsible for identification; `modifier` - modifier for the identification, such as "c.f."; `identification_notes`; `identification_based_on_herbarium` - herbarium name or id; `herbarium_code` - only fill if `identification_based_on_herbarium` is present; `relative_position` - position relative to the location; either `geom` for a WKT representation of the geometry, or `lat` and `long` for latitude and longitude in decimal degrees (use negative numbers for south/west).
 
 ### Vouchers
-The `vouchers` endpoints interact with the [[Voucher]] table. Their basic usage is getting a list of vouchers.
+The `vouchers` endpoints interact with the Voucher table. Their basic usage is getting a list of vouchers.
 
 - Possible fields: id - database id; number - voucher number; fullname - main collector abbreviation and voucher number; parent_type - type of the parent that can be plant or location; parent_id - id of these parent; person_id - id of the main collector; project_id - id of the project; taxonName - taxon name; date - date in which the voucher is collected; others.
 
