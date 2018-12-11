@@ -2,7 +2,7 @@ Core objects are: [[Location]], [[Taxon]], [[Plant]] and [[Voucher|Plant]].
 
 These entities are considered "Core" because each of them may have associated [[Measurements|Trait]].
 
-The parent-child relations of some objects are done using the Nested Set Model for hierarquical data, on library [[Baum|https://github.com/etrepat/baum].
+The parent-child relations of some objects are done using the Nested Set Model for hierarquical data, on library [[Baum|https://github.com/etrepat/baum]].
 
 Other entities related to the Core Objects are [[Identification]], [[Trait]] (with Categories and Measures) and [[Image|Auxiliary Objects]].
 
