@@ -28,37 +28,40 @@ Quick reference:
 | `plants` | `POST` | Imports a list of plants | see below | 
 | `vouchers` | `GET` | Lists registered samples | `number`, `plant`, `location`, `collector`, `taxon`, `project` | 
 
-### Test
+## Test
 The test endpoint may be used to perform connection tests. It returns a "Success" message and the identity of the logged in user.
 
-### Taxons
+## Taxons
 The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is getting a list of registered taxonomic names, or importing new taxonomic names.
 
 - Possible fields: id - database id; name - [[specific name|Taxon]], eg epithet for a species name; fullname - full taxonomic name (eg, including genus name and epithet for species name); level - numeric value for taxonomic level (0 for kingdom, 210 for species); levelName - name of the taxonomic level; valid - 1 for valid names, 0 for invalid names; authorSimple - unified author name; bibreferenceSimple - unified bibliographic reference; externalrefs - external references (see GET parameters below); others.
 
-#### GET parameters: 
-- - `level=number` return only taxons for the specified level
-- - `valid=1` return only valid names
-- - `external=1` return the Tropicos, IPNI and Mycobank reference numbers. Set `externalrefs` in the field list to return them!
-- - `name=string` returns only taxons matching the search string. You may use asterisk as a wildcard.
-- - `root=number` returns the taxon for the specified id along with all of its descendents
-- - Notice that `id`, `search` and `root` should not be combined.
+### GET parameters: 
+- `level=number` return only taxons for the specified level
+- `valid=1` return only valid names
+- `external=1` return the Tropicos, IPNI and Mycobank reference numbers. Set `externalrefs` in the field list to return them!
+- `name=string` returns only taxons matching the search string. You may use asterisk as a wildcard.
+- `root=number` returns the taxon for the specified id along with all of its descendents
 
-- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `name` - taxon full name, `level` - may be the numeric id or a string describing the level (eg, 180 or "genus"); `parent_name` - the taxon's parent full name, `bibreference` - the bibliographic reference in which the taxon was published; `author` - the taxon author's name; `valid` - boolean, true if this taxon name is valid; `mobot` - Tropicos.org id for this taxon; `ipni` - IPNI id for this taxon.
+Notice that `id`, `search` and `root` should not be combined.
 
-### Locations
+### POST format
+
+ The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `name` - taxon full name, `level` - may be the numeric id or a string describing the level (eg, 180 or "genus"); `parent_name` - the taxon's parent full name, `bibreference` - the bibliographic reference in which the taxon was published; `author` - the taxon author's name; `valid` - boolean, true if this taxon name is valid; `mobot` - Tropicos.org id for this taxon; `ipni` - IPNI id for this taxon.
+
+## Locations
 The `locations` endpoints interact with the [[Location]] table. Their basic usage is getting a list of registered countries, cities, plots, etc, or importing new locations.
 
 - Possible fields: id - database id; name - location name; fullname - name including all parents (eg, Brazil > São Paulo > Sorocaba); adm_level - numeric value for administrative level (0 for countries, etc); levelName - name of the administrative level; geom - [WKT](https://en.wikipedia.org/wiki/Well-known_text) representation of the location; parent_id - id of the parent location; others.
 
-#### GET parameters:
+### GET parameters:
 - `adm_level=number` return only locations for the specified level
 - `name=string` returns only locations whose name matches the search string. You may use asterisk as a wildcard. - `parent_id=list` returns the locations for which the direct parent is in the list (ex: parent_id=2,3)
 - `root=number` returns the location for the specified id along with all of its descendents
 
 Notice that `id`, `search`, `parent` and `root` should probably not be combined.
 
-#### POST format
+### POST format
 
  The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: 
 * `name` - the location name
@@ -77,50 +80,59 @@ Notice that if no parent/uc is given, the importation process will attempt to gu
 
 **Bugs:** up to OpenDataBio server version 0.7.2, the `lat`/`long` parameters for importing geometries were incorrectly registered as `x`/`y`. This is fixed on version 0.7.3.
 
-### Jobs
+## Jobs
 The `jobs` endpoints interact with the [[UserJob|Interface-and-data-access]] table. Their basic usage is getting a list of submitted data import jobs, along with a status message and logs.
 
 - Possible fields: id - database id; status - the status of the job: "Submitted", "Processing", "Success", "Failed" or "Cancelled"; `dispatcher` - the type of the job, eg, ImportTaxons; `log` - the job log messages, usually indicating whether the resources were successfuly imported, or whether errors occurred; others.
 
-- `GET` parameters: 
-  - `status=string` return only jobs for the specified status
+###  GET parameters: 
 
-### People
+- `status=string` return only jobs for the specified status
+
+## People
+
 The `persons` endpoints interact with the [[Person|Auxiliary-Objects]] table. Their basic usage is getting a list of registered people (plant and sample collectors, specialists or database users), with full name, abbreviation and e-mail.
 
 - Possible fields: id - database id; full_name - full name of the person; abbreviation - name abbreviation used by the person; email - registered email address; institution - registered institution; herbarium - name of the herbarium this person is associated with.
 
-- `GET` parameters: 
-- - `name=string` return people whose name matches the specified string. You may use asterisk as a wildcard.
-- - `abbrev=string` return people whose abbreviation matches the specified string. You may use asterisk as a wildcard.
-- - `email=string` return people whose e-mail matches the specified string. You may use asterisk as a wildcard.
-- - `search=string` return people whose name, abbreviation or e-mail matches the specified string. You may use asterisk as a wildcard.
+### GET parameters: 
 
-- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `full_name` - person full name, `abbreviation` - abbreviated name, as used by the person (if left blank, a standard abbreviation will be generated); `email` - an email address, `institution` - to which institution this person is associated; `herbarium` - name or acronym of the herbarium to which this person is associated.
+* name = string, return people whose name matches the specified string. You may use asterisk as a wildcard.
+* abbrev = string, return people whose abbreviation matches the specified string. You may use asterisk as a wildcard.
+* email=string, return people whose e-mail matches the specified string. You may use asterisk as a wildcard.
+* search=string, return people whose name, abbreviation or e-mail matches the specified string. You may use asterisk as a wildcard.
+
+### POST` format:
+
+The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `full_name` - person full name, `abbreviation` - abbreviated name, as used by the person (if left blank, a standard abbreviation will be generated); `email` - an email address, `institution` - to which institution this person is associated; `herbarium` - name or acronym of the herbarium to which this person is associated.
 
 ### Plants
 The `plants` endpoints interact with the [[Plant]] table. Their basic usage is getting a list of marked plants, or import new ones.
 
 - Possible fields: id - database id; tag - plant tag; fullname - location name and tag; taxonName - taxon name or "Unidentified"; location_id - id of the location; date - date in which the plant was marked; project - name of the project to which this plant belongs; x, y, angle, distance - position relative to the location initial marker; others.
 
-- `GET` parameters: 
-- - `taxon=mixed` return only plants for the required taxons.
-- - `location=mixed` returns only plants for the required locations.
-- - `project=mixed` returns only the plants for the required project.
-- - Notice that all search fields (taxon, location and project) may be specified as names (eg, "taxon=Euterpe edulis") or as database ids. If a list is specified for one of these fields, all items of the list must be of the same type
+### GET parameters: 
+* `taxon=mixed` return only plants for the required taxons.
+* `location=mixed` returns only plants for the required locations.
+* `project=mixed` returns only the plants for the required project.
 
-- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `location` - the location name or id; `tag`; `project` - name or id; `date`; `notes`; `tagging_team` - names or ids of the tagging team, may be a list; `taxon` - name or id; `identifier` - name or id of the person responsible for identification; `modifier` - modifier for the identification, such as "c.f."; `identification_notes`; `identification_based_on_herbarium` - herbarium name or id; `herbarium_code` - only fill if `identification_based_on_herbarium` is present; `relative_position` - position relative to the location.
+Notice that all search fields (taxon, location and project) may be specified as names (eg, "taxon=Euterpe edulis") or as database ids. If a list is specified for one of these fields, all items of the list must be of the same type
+
+### POST format: 
+
+The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `location` - the location name or id; `tag`; `project` - name or id; `date`; `notes`; `tagging_team` - names or ids of the tagging team, may be a list; `taxon` - name or id; `identifier` - name or id of the person responsible for identification; `modifier` - modifier for the identification, such as "c.f."; `identification_notes`; `identification_based_on_herbarium` - herbarium name or id; `herbarium_code` - only fill if `identification_based_on_herbarium` is present; `relative_position` - position relative to the location.
 
 ### Samples
 The `samples` endpoints interact with the [[Herbarium samples|Plant]] table. Their basic usage is getting a list of samples.
 
 - Possible fields: id - database id; number - sample number; fullname - main collector abbreviation and sample number; parent_type - type of the parent that can be plant or location; parent_id - id of these parent; person_id - id of the main collector; project_id - id of the project; taxonName - taxon name; date - date in which the sample is collected; others.
 
-- `GET` parameters: 
-- - `number=string` returns only samples with the required number.
-- - `collector=mixed` returns only samples with the required main collector.
-- - `project=mixed` returns only the samples for the required project.
-- - `location=mixed` returns only samples for the required locations. If `plant` is not requested, it returns only samples that has this location as parent. To obtain samples of any plant collected at the location add `plant=*` into the request.
-- - `plant=mixed` returns only samples for the required plants as parent. If `location` is requested, this field is interpreted as `plant_tag` and combined with `location` to identify the parents. Otherwise, this field is interpreted as id's of plants. A special case is `plant=*` without location, that means samples with any plant as parent.
-- - `taxon=mixed` returns only samples for the required taxons. This could be either samples referred as parent of the required taxon or samples of plants of the required taxons.
-- - Notice that some search fields (taxon, location, project and collector) may be specified as names - abbreviation in the case of collector - (eg, "taxon=Euterpe edulis") or as database ids. If a list is specified for one of these fields, all items of the list must be of the same type.
+### GET parameters: 
+* `number=string` returns only samples with the required number.
+* `collector=mixed` returns only samples with the required main collector.
+* `project=mixed` returns only the samples for the required project.
+* `location=mixed` returns only samples for the required locations. If `plant` is not requested, it returns only samples that has this location as parent. To obtain samples of any plant collected at the location add `plant=*` into the request.
+* `plant=mixed` returns only samples for the required plants as parent. If `location` is requested, this field is interpreted as `plant_tag` and combined with `location` to identify the parents. Otherwise, this field is interpreted as id's of plants. A special case is `plant=*` without location, that means samples with any plant as parent.
+* `taxon=mixed` returns only samples for the required taxons. This could be either samples referred as parent of the required taxon or samples of plants of the required taxons.
+
+Notice that some search fields (taxon, location, project and collector) may be specified as names - abbreviation in the case of collector - (eg, "taxon=Euterpe edulis") or as database ids. If a list is specified for one of these fields, all items of the list must be of the same type.
