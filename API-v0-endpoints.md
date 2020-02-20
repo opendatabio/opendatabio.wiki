@@ -52,11 +52,11 @@ The `locations` endpoints interact with the [[Location]] table. Their basic usag
 - Possible fields: id - database id; name - location name; fullname - name including all parents (eg, Brazil > São Paulo > Sorocaba); adm_level - numeric value for administrative level (0 for countries, etc); levelName - name of the administrative level; geom - [WKT](https://en.wikipedia.org/wiki/Well-known_text) representation of the location; parent_id - id of the parent location; others.
 
 #### GET parameters:
-- - `adm_level=number` return only locations for the specified level
-- - `name=string` returns only locations whose name matches the search string. You may use asterisk as a wildcard.
-- - `parent_id=list` returns the locations for which the direct parent is in the list (ex: parent_id=2,3)
-- - `root=number` returns the location for the specified id along with all of its descendents
-- - Notice that `id`, `search`, `parent` and `root` should probably not be combined.
+- `adm_level=number` return only locations for the specified level
+- `name=string` returns only locations whose name matches the search string. You may use asterisk as a wildcard. - `parent_id=list` returns the locations for which the direct parent is in the list (ex: parent_id=2,3)
+- `root=number` returns the location for the specified id along with all of its descendents
+
+Notice that `id`, `search`, `parent` and `root` should probably not be combined.
 
 #### POST format
 
@@ -83,7 +83,7 @@ The `jobs` endpoints interact with the [[UserJob|Interface-and-data-access]] tab
 - Possible fields: id - database id; status - the status of the job: "Submitted", "Processing", "Success", "Failed" or "Cancelled"; `dispatcher` - the type of the job, eg, ImportTaxons; `log` - the job log messages, usually indicating whether the resources were successfuly imported, or whether errors occurred; others.
 
 - `GET` parameters: 
-- - `status=string` return only jobs for the specified status
+  - `status=string` return only jobs for the specified status
 
 ### People
 The `persons` endpoints interact with the [[Person|Auxiliary-Objects]] table. Their basic usage is getting a list of registered people (plant and sample collectors, specialists or database users), with full name, abbreviation and e-mail.
