@@ -51,14 +51,14 @@ The `locations` endpoints interact with the [[Location]] table. Their basic usag
 
 - Possible fields: id - database id; name - location name; fullname - name including all parents (eg, Brazil > São Paulo > Sorocaba); adm_level - numeric value for administrative level (0 for countries, etc); levelName - name of the administrative level; geom - [WKT](https://en.wikipedia.org/wiki/Well-known_text) representation of the location; parent_id - id of the parent location; others.
 
-- `GET` parameters: 
+**`GET` parameters: **
 - - `adm_level=number` return only locations for the specified level
 - - `name=string` returns only locations whose name matches the search string. You may use asterisk as a wildcard.
 - - `parent_id=list` returns the locations for which the direct parent is in the list (ex: parent_id=2,3)
 - - `root=number` returns the location for the specified id along with all of its descendents
 - - Notice that `id`, `search`, `parent` and `root` should probably not be combined.
 
-- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: 
+** `POST` format:** The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: 
 * `name` - the location name
 * `altitude`; 
 * `datum`; 
@@ -68,8 +68,8 @@ The `locations` endpoints interact with the [[Location]] table. Their basic usag
 * `notes`; 
 * plot dimensions: `x`, `y`, `startx` and `starty`; 
   and either 
-* * `geom` for a WKT representation of the geometry, or 
-* * `lat` and `long` for latitude and longitude in decimal degrees (use negative numbers for south/west). 
+  * `geom` for a WKT representation of the geometry, or 
+  * `lat` and `long` for latitude and longitude in decimal degrees (use negative numbers for south/west). 
 
 Notice that if no parent/uc is given, the importation process will attempt to guess them. If you want this fields to remain blank, pass them as 0.
 
