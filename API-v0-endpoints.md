@@ -122,17 +122,17 @@ Notice that all search fields (taxon, location and project) may be specified as 
 
 The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: 
 
-`location` - the location name or id; `tag`; 
-`project` - name or id; 
-`date`; `notes`; 
-`tagging_team` - names or ids of the tagging team, may be a list; 
-`taxon` - name or id; 
-`identifier` - name or id of the person responsible for identification; 
-`modifier` - modifier for the identification, such as "c.f."; 
-`identification_notes`; 
-`identification_based_on_herbarium` - herbarium name or id; 
-`herbarium_code` - only fill if `identification_based_on_herbarium` is present; 
-`relative_position` - position relative to the location.
+* `location` - the location name or id; `tag`; 
+* `project` - name or id; 
+* `date`; `notes`; 
+* `tagging_team` - names or ids of the tagging team, may be a list; 
+* `taxon` - name or id; 
+* `identifier` - name or id of the person responsible for identification; 
+* `modifier` - modifier for the identification, such as "c.f."; 
+* `identification_notes`; 
+* `identification_based_on_herbarium` - herbarium name or id; 
+* `herbarium_code` - only fill if `identification_based_on_herbarium` is present; 
+* `relative_position` - position relative to the location.
 
 ### Samples
 The `samples` endpoints interact with the [[Herbarium samples|Plant]] table. Their basic usage is getting a list of samples.
