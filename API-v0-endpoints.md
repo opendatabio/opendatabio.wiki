@@ -36,7 +36,7 @@ The `taxons` endpoints interact with the [[Taxon]] table. Their basic usage is g
 
 - Possible fields: id - database id; name - [[specific name|Taxon]], eg epithet for a species name; fullname - full taxonomic name (eg, including genus name and epithet for species name); level - numeric value for taxonomic level (0 for kingdom, 210 for species); levelName - name of the taxonomic level; valid - 1 for valid names, 0 for invalid names; authorSimple - unified author name; bibreferenceSimple - unified bibliographic reference; externalrefs - external references (see GET parameters below); others.
 
-####`GET` parameters: 
+#### GET parameters: 
 - - `level=number` return only taxons for the specified level
 - - `valid=1` return only valid names
 - - `external=1` return the Tropicos, IPNI and Mycobank reference numbers. Set `externalrefs` in the field list to return them!
@@ -51,7 +51,7 @@ The `locations` endpoints interact with the [[Location]] table. Their basic usag
 
 - Possible fields: id - database id; name - location name; fullname - name including all parents (eg, Brazil > São Paulo > Sorocaba); adm_level - numeric value for administrative level (0 for countries, etc); levelName - name of the administrative level; geom - [WKT](https://en.wikipedia.org/wiki/Well-known_text) representation of the location; parent_id - id of the parent location; others.
 
-####`GET` parameters:
+#### GET parameters:
 - - `adm_level=number` return only locations for the specified level
 - - `name=string` returns only locations whose name matches the search string. You may use asterisk as a wildcard.
 - - `parent_id=list` returns the locations for which the direct parent is in the list (ex: parent_id=2,3)
