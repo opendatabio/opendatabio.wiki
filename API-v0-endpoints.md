@@ -58,7 +58,9 @@ The `locations` endpoints interact with the [[Location]] table. Their basic usag
 - - `root=number` returns the location for the specified id along with all of its descendents
 - - Notice that `id`, `search`, `parent` and `root` should probably not be combined.
 
-** `POST` format:** The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: 
+#### POST format
+
+ The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: 
 * `name` - the location name
 * `altitude`; 
 * `datum`; 
