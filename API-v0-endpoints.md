@@ -58,7 +58,20 @@ The `locations` endpoints interact with the [[Location]] table. Their basic usag
 - - `root=number` returns the location for the specified id along with all of its descendents
 - - Notice that `id`, `search`, `parent` and `root` should probably not be combined.
 
-- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: `name` - the location name; `altitude`; `datum`; `adm_level` - must be numeric (0 for countries, 1 for states, and so on, 99 for conservation units, 100 for plots or subplots, 101 for transects, 999 for points); `parent`; `uc`; `notes`; plot dimensions `x`, `y`, `startx` and `starty`; and either `geom` for a WKT representation of the geometry, or `lat` and `long` for latitude and longitude in decimal degrees (use negative numbers for south/west). Notice that if no parent/uc is given, the importation process will attempt to guess them. If you want this fields to remain blank, pass them as 0.
+- `POST` format: The data to be imported must be in the request body, formated as a JSON array. Each item in the array must be named, and may contain several fields. A usual request can have the following fields: 
+* `name` - the location name
+* `altitude`; 
+* `datum`; 
+* `adm_level` - must be numeric (0 for countries, 1 for states, and so on, 99 for conservation units, 100 for plots or subplots, 101 for transects, 999 for points); 
+* `parent`;
+* `uc`; 
+* `notes`; 
+* plot dimensions: `x`, `y`, `startx` and `starty`; 
+  and either 
+* * `geom` for a WKT representation of the geometry, or 
+* * `lat` and `long` for latitude and longitude in decimal degrees (use negative numbers for south/west). 
+
+Notice that if no parent/uc is given, the importation process will attempt to guess them. If you want this fields to remain blank, pass them as 0.
 
 **Bugs:** up to OpenDataBio server version 0.7.2, the `lat`/`long` parameters for importing geometries were incorrectly registered as `x`/`y`. This is fixed on version 0.7.3.
 
