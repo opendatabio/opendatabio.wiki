@@ -1,5 +1,3 @@
-<a name="coreobjects"></a>
-# Core Objects
 Core objects are: [Location](#location), [Voucher](#voucher), [Plant](#plant) and [Taxon](#taxon).
 
 These entities are considered "Core" because they may have [Measurements](Trait-Objects#measurements), i.e. you may register values for any custom user [Traits](Trait-Objects#traits), which basically acomodate any kind of biodiversity related data.
@@ -12,8 +10,8 @@ These entities are considered "Core" because they may have [Measurements](Trait-
 
 The figure below exemplify the relations among the `Core objects` and with the [Measurement Model](Trait-Objects#measurements). Solid links are direct relationships, while dashed links are indirect relationships. Red dotted links show [polymorphic relationships](#polymorphicrelationships) which are also indicated by the red solid lines for each the `MorphTo` relationships, ex: the four solid lines linking core objects to measurements express the dotted line looping within the measurements table.
 
+![Core Objects](https://github.com/opendatabio/datamodel/blob/master/model_coreobjects.png)
 
-images/model_coreobjects.png
 
 
 ### Polymorphic relations
