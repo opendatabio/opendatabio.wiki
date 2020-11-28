@@ -73,8 +73,8 @@ The [OpenDataBio R package]()
 **The Import Data tools of the Web Interface use the POST API methods**
 
 | Endpoint |  HTTP verb | Description |
-| --- | --- | --- | --- |
-| [measurements](#endpoint_measurements) | `POST` | Importo Measurements to Datasets |
+| --- | --- | --- | 
+| [measurements](#endpoint_measurements) | `POST` | Import Measurements to Datasets |
 | [locations](#endpoint_locations) | `POST` | Imports locations |
 | [persons](#endpoint_persons) | `POST` | Imports a list of people |
 | [plants](#endpoint_plants) | `POST` | Imports a list of plants |
@@ -429,7 +429,7 @@ Notice that `id`, `name` and `root` should not be combined.
 Taxon level options are:
 
 |Level |Level |Level  |Level|
-|:----------------------------------------|:--------------------------------|:----------------------------------|:----------------------------------------|
+|:--------|:--------|:--------|:--------|
 |<span style='color:red'>-100</span> for ` clade `                       |60 for ` cl., class `            |120 for ` fam., family `           |210 for ` section, sp., spec., species ` |
 |0 for ` kingdom `                        |70 for ` subcl., subclass `      |130 for ` subfam., subfamily `     |220 for ` subsp., subspecies `           |
 |10 for ` subkingd. `                     |80 for ` superord., superorder ` |150 for ` tr., tribe `             |240 for ` var., variety `                |
@@ -478,8 +478,6 @@ Note. Only name is required because the API will search the external nomenclatur
 
 
 <a name="endpoint_traits"></a>
-
-
 ### Traits
 | [traits](#endpoint_traits) | `GET` | Lists variables (traits) list |`id`, `name`,`limit`,`offset`|
 
@@ -487,12 +485,8 @@ Note. Only name is required because the API will search the external nomenclatur
 
 
 <a name="endpoint_vouchers"></a>
-
-
 ### Vouchers
 The `vouchers` endpoints interact with the [Voucher](Core-Objects#vouchers) table. Their basic usage is getting and importing voucher specimens into the database.
-
-
 
 #### GET parameters `id`, `number`, `plant`, `location`, `collector`, `taxon`, `project`, `dataset`, `limit`, `offset`
 * `id=list` return only vouchers having the id or ids provided (ex `id=1,2,3,10`)
@@ -578,7 +572,7 @@ The following fields are allowed in a post API:
 
 <a name='nomenclaturaltypes'></a>
 
-|**Nomenclatural types numeric does**               |
+|**Nomenclatural types numeric does**|  |
 |:-----------------|:------------------|
 |NotType :  0      |Isosyntype :  8    |
 |Type :  1         |Neotype :  9       |
@@ -592,7 +586,6 @@ The following fields are allowed in a post API:
 
 
 <a name="endpoint_jobs"></a>
-
 
 ### User Jobs
 | [userjobs](#endpoint_jobs) | `GET` | Lists user Jobs | `id`, `status`|
