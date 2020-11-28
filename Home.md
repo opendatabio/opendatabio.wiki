@@ -14,15 +14,12 @@ The main features of this database include:
 1. It is an opensource software that can be customized for any special need (see [License](License)).
 
 
-<a name="data_model"></a>
-<br>
-<hr>
 ## Data Model
 
 The facilitate data model understanding, as it includes many tables and complex relationships, the model is here divided as follows:
 
 <br>
-* [Core Objects](Core-Objects) -  those that recieve measurements from custom traits.
+* [Core Objects](Core-Objects) -  those that receive measurements from custom traits.
 * [Trait Objects](Trait-Objects) - custom traits and measurements models.
 * [Auxiliary Objects](Auxiliary-Objects) - libraries of common use like Persons and Bibliographic references, and classes related to multilingual translations.
 * [Data Access Objects](Data-Access-Objects) - objects that facilitate data management and data access permissions definitions
