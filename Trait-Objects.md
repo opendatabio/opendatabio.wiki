@@ -1,3 +1,4 @@
+<a name="measurements"></a>
 ## Measurement Model
 The **Measurements** table stores the values for [traits](#traits) measured for [core objects](core_objects). Its relationship with the core objects is defined by a [polymorphic relationship](#polymorphicrelationships) using columns `measured_id` and `measured_type`. These MorphTo relations are illustrated and explained in the [core objects](core_objects) page.
 
@@ -27,6 +28,7 @@ Traits have editing restrictions to avoid data loss or unintended data meaning c
 Traits are translatable entities, so their `name` and `description` values can be stored in multiple languages, i.e. those configured in an OpenDataBio installation (see [User Translations](Auxiliary-Objects#user_translations)). This is placed in the `user_translations` table through a polymorphic relationship.
 
 The Trait definition should be as specific as needed. The measurement of tree heights using direct measurement or a clinometer, for example, may not be easily converted from each other, and should be stored in different Traits. Thus, it is strongly recommended that the Trait definition field include information such as measurement instrument and other metadata that allows other users to understand whether they can use your trait or create a new one.
+
 
 ![Trait Model](https://github.com/opendatabio/datamodel/blob/master/trait_model.png)
 
