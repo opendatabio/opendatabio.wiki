@@ -18,7 +18,6 @@ Some of the foreign relations within OpenDataBio are mapped using [Polymorphic r
 
 
 <a name="locations"></a>
-<br>
 ## Location Model
 The **Locations** table stores data representing real world locations. They may be countries, cities, conservation units, any spatial polygon, or points on the surface of Earth. These objects are hierarchical and have a parent-child relationship that allow to query ancestors and descendants as well, implemented using the Nested Set Model for hierarchical data of the Laravel library [Baum](https://github.com/etrepat/baum). The main exception to this rule are Conservation Units (UCs), which may span several cities or states, and have a different column for pertaining.
 
@@ -48,7 +47,7 @@ When  a POLYGON is informed, the **first point within the geometry string is pri
 
 **Data access** [full users](Data-Access-Objects#users) may register new locations, edit locations details and remove locations records that have no associated data. Locations have public access!
 
-
+<a name="plants"></a>
 ## Plant Model
 The **Plant** object represents a plant that is has been tagged in the forest. Each plant in OpenDataBio is identified by a unique combination of `location` and `tag`, where the tag is the field tag code or number. This is the main restriction of the plants table, which prevent two plants in the same location with the same code.
 
@@ -73,7 +72,7 @@ The tables structures and their direct links:
 **Data access** Plants belong to [Projects](Data-Access-Objects#projects), so Project access policy apply to the plants in it. Only project collaborators and administrators may insert or edit plants in a project, even if project is of public access.
 
 
-
+<a name="taxons"></a>
 ## Taxon Model
 The general idea behind the **Taxon** model is to present tools for easily incorporating valid taxonomic names from Online Taxonomic Repositories, with spell-checking and added metadata, but allowing for the inclusion of names that are not considered valid, either because they are still **unpublished**, or the user disagrees with published synomizations, or the user wants to have all synomyms registered as invalid taxon in the system.
 
@@ -105,7 +104,7 @@ The main differences of the OpenDataBio Taxon model with other system is the hab
 **Data access**: [Full users](Data-Access-Objects#users) are able to register new taxons and edit existing records if not used. Currently it is impossible to remove a taxon from the database. Taxons have public access!
 
 
-
+<a name="vouchers"></a>
 ## Voucher Model
 The **Voucher** object is used mostly to store records of individuals deposited as specimens or samples in [Biological Collections or Herbaria](Data-Access-Objects#herbaria). However, it may also be used to store species occurences that do not have a physical specimen or sample in a Museum or Herbarium. This is also accomplished by the [Plant](#plants) object, which is mostly designed for forest plot related work. Animal occurrences and specimens should only be registered as Vouchers.
 
