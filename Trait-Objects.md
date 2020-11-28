@@ -28,7 +28,6 @@ Traits are translatable entities, so their `name` and `description` values can b
 
 The Trait definition should be as specific as needed. The measurement of tree heights using direct measurement or a clinometer, for example, may not be easily converted from each other, and should be stored in different Traits. Thus, it is strongly recommended that the Trait definition field include information such as measurement instrument and other metadata that allows other users to understand whether they can use your trait or create a new one.
 
-<br>
 ![Trait Model](https://github.com/opendatabio/datamodel/blob/master/trait_model.png)
 
 * The Trait definition must include an `export_name` for the trait, which will be used during data exports and are more easily used in trait selection inputs in the web-interface. **Export names must be unique** and have no translation. Short and [CamelCase](https://en.wikipedia.org/wiki/Camel_case) export names are recommended.
