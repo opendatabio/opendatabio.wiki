@@ -1,5 +1,3 @@
-# Auxiliary Objects
-
 
 ## BibReference Model
 
