@@ -17,15 +17,10 @@ The main features of this database include:
 ## Data Model
 
 The facilitate data model understanding, as it includes many tables and complex relationships, the model is here divided as follows:
-
-<br>
 * [Core Objects](Core-Objects) -  those that receive measurements from custom traits.
 * [Trait Objects](Trait-Objects) - custom traits and measurements models.
 * [Auxiliary Objects](Auxiliary-Objects) - libraries of common use like Persons and Bibliographic references, and classes related to multilingual translations.
 * [Data Access Objects](Data-Access-Objects) - objects that facilitate data management and data access permissions definitions
 * [Auditing](Autiding) - audits for changes in data values and change history tracking.
 
-
-<br>
-<hr>
 Data model pages include Entity Relationships Diagrams (ERD) to facilitate understanding how the models and their tables interact in both the Laravel classes definitions and in the SQL database structure. These diagrams were generated automatically from reading the OpenDataBio script files using [Laravel ER Diagram Generator](https://github.com/beyondcode/laravel-er-diagram-generator), so they express the direct and indirect relationships defined in the Data Model. Some relationships are also expressed for clarity by custom views generated in the PhpMyAdmin designer tool.
