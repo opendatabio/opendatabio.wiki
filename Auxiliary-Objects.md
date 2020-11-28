@@ -1,6 +1,4 @@
-# Auxiliary Objects
-
-
+<a name="bibreferences"></a>
 ## BibReference Model
 
 The **BibReference** table contains basically a [BibTex](http://www.bibtex.org/) formatted reference stored in the `bibtex` column. The BibtexKey, authors and other relevant fields are extracted from it from the BibTex record. These bibliographic references may be used to:
@@ -16,7 +14,7 @@ The **BibReference** table contains basically a [BibTex](http://www.bibtex.org/)
 
  **Data access** [full users](Data-Access-Objects#users) may register new references, edit references details and remove reference records that have no associated data. BibReferences have public access!
 
-
+<a name="identifications"></a>
 ## Identification Model
 
 The **Identification** table represents the taxonomic identification data for a [Plant](Core-Objects#plants) or a [Voucher](Core-Objects#vouchers). The relationship with these objects is established through a [polymorphic relationship](#polymorphicrelationships) using fields `object_type` and `object_id`.
@@ -34,11 +32,11 @@ The tables structures and their direct links:
   * `notes` - a text of choice, usefull for adding comments to the identification.
 * Changes in identifications are [audited](audits) for tracking change history;
 
-
+<a name="incompletedate"></a>
 ## Incomplete Dates
 [Vouchers](Core-Objects#vouchers) and [Plants](Core-Objects#plants) collecting and identification dates may be Incomplete, but at least **year** is mandatory. The `date` column of the identification table is of 'date' type, and incomplete dates are stored having 00 in the missing part: '2005-00-00' when only year is known; '1988-08-00' when only month is known. The webinterface permits such entry. Read the [API](API) respective endpoint to see options for incomplete date during POST apis.
 
-
+<a name="persons"></a>
 ## Person Model
 The **Person** object stores persons names, which may or may not be a [User](Data-Access-Objects#users) directly involved with the database. It is used to store information about people that are:
     *  **collectors** of [vouchers](Core-Objects#vouchers) and [plants](Core-Objects#plants);
@@ -47,7 +45,6 @@ The **Person** object stores persons names, which may or may not be a [User](Dat
     * **authors** for *unpublished* [Taxon](Core-Objects#taxons) names;
     * **taxonomic specialists** - linked with Taxon model by a pivot table named `person_taxon`;
 
-images/person_model.png
 ![Person Model Tables](https://github.com/opendatabio/datamodel/blob/master/person_model.png)
 
 
@@ -60,7 +57,7 @@ The tables structures and their direct links:
 
 **Data access** [full users](Data-Access-Objects#users) may register new persons and edit the persons they have inserted and remove persons that have no associated data. Admins may edit any Person. Persons have public access!
 
-
+<a name="pictures"></a>
 ## Picture Model
 **Pictures** are similar to [measurements](Trait-Objects@measurements) in that they might be associated with all [core objects](Core-Objects). Pictures may be **tagged**, i.e. you may define keywords to pictures, allowing to query them by [Tags](#tags). For example, a plant image may be tagged with 'flowers' or 'fruits' to indicate what is in the image, or a tag that informs about image quality.
 
@@ -80,7 +77,7 @@ The Picture table and its direct links:
 **Data access** [full users](Data-Access-Objects#users) may register images and delete the images they have inserted. Admins may delete any image.
    Images have public access, except when linked to Plant or Vouchers, in which case depends on Project policies.
 
-
+<a name="tags"></a>
 ## Tag Model
 The **Tag** model allows users to define **translatable** keywords that may be used to flag [Datasets](Data-Access-Objects#datasets), [Projects](Data-Access-Objects#projects) or [Pictures](#pictures). The Tag model is linked with these objects through a pivot table for each, named `dataset_tag`, `project_tag` and `picture_tag`, respectively.
 
@@ -94,6 +91,7 @@ The tables structures and direct links:
 
 **Data access** [full users](Data-Access-Objects#users) may register tags, edit those they have inserted and delete those that have not been used. Tags have public access as they are just keywords to facilitate navegation.
 
+<a name="user_translations"></a>
 ## User Translation Model
 The **UserTranslation** model translates user data: [Trait](Trait-Objects#traits) and Trait Categories names and descriptions, [Picture](#pictures) descriptions and [Tags](#tags). The relations between these models are established by  [polymorphic relations](Core-Objects#polymorphicrelationships) using fields `translatable_type` and `translatable_id`. This model permits translations to any language listed in the **Language** table, which is currently only accessible for insertion and edition directly in the SQL database. Input forms in the web interface will be listed for registered Languages.
 
