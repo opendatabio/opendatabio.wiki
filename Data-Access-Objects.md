@@ -1,5 +1,3 @@
-# Data Access Objects (Management)
-
 [Datasets](#datasets) and [Projects](#projects) are a ways to group data in OpenDataBio and define data policy access to them. Datasets group [Measurements](Trait-Objects#measurements) and Projects group [Plants](Core-Objects#plants) and [Vouchers](Core-Objects#vouchers).
 
 Both must have at least one [User](#users) defined as `administrator`, who has total control over the project or dataset, including granting the following roles to other users: `administrator`, `collaborator` or `viewer`:
