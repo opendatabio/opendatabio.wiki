@@ -600,9 +600,7 @@ The `jobs` endpoints interact with the [[UserJob|Interface-and-data-access]] tab
 
 
 <a name="possible_erros"></a>
-
-
-<hr>
+***
 ### Possible errors
 
 This should be an extensive list of error codes that you can receive while using the API. If you receive any other error code, please file a [bug report](https://github.com/opendatabio/opendatabio/issues)!
