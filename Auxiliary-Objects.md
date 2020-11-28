@@ -1,3 +1,5 @@
+# Auxiliary Objects
+
 
 ## BibReference Model
 
@@ -7,7 +9,7 @@ The **BibReference** table contains basically a [BibTex](http://www.bibtex.org/)
   * Store [Measurements](Trait-Objects#measurements) from the literature and link them to the reference source;
 
 
-images/bibreference_model.png
+![Identification Model](https://github.com/opendatabio/datamodel/blob/master/bibreference_model.png)
 
 
 * The **Bibtexkey  must be unique** in the database, and a helper function is be provided to standardize it with format `<von? last name> <year> <first word of title>`. The "von part" of the name is the "von", "di", "de la",  which are part of the last name for some authors. The first word of the title ignores common stop-words such as "a", "the", or "in". [DOIs](https://www.doi.org/) for a BibReference may be specified either in the relevant BibTex field or in a separate text input, and are stored in the `doi` field.
@@ -19,10 +21,11 @@ images/bibreference_model.png
 
 The **Identification** table represents the taxonomic identification data for a [Plant](Core-Objects#plants) or a [Voucher](Core-Objects#vouchers). The relationship with these objects is established through a [polymorphic relationship](#polymorphicrelationships) using fields `object_type` and `object_id`.
 
-images/identification_model.png
+![Identification Model](https://github.com/opendatabio/datamodel/blob/master/identification_model.png)
 
 The tables structures and their direct links:
-images/identification_model_phpadm.png
+
+![Identification Model](https://github.com/opendatabio/datamodel/blob/master/identification_model_phpadm.png)
 
 * The Identification object includes several optional fields, but `person_id`, the [Person](Auxiliary-Objects#persons) responsible for the identification and the identification `date` are mandatory.
 * The following fields are optional:
@@ -45,9 +48,11 @@ The **Person** object stores persons names, which may or may not be a [User](Dat
     * **taxonomic specialists** - linked with Taxon model by a pivot table named `person_taxon`;
 
 images/person_model.png
+![Person Model Tables](https://github.com/opendatabio/datamodel/blob/master/person_model.png)
+
 
 The tables structures and their direct links:
-images/persons_model_phpadm.png
+![Person Model Tables](https://github.com/opendatabio/datamodel/blob/master/persons_model_phpadm.png)
 
 * When registering a new person, the system suggests the name `abbreviation`, but the user is free to change it to better adapt it to the usual abbreviation used by each person. The **abbreviation must be unique** for one Person, duplicates are not allowed in the Persons table. Therefore, two persons with the exact same name must be diferentiated in the `abbreviation` column.
 * The `herbarium_id`  column of the Persons table is used to list to which herbarium a person is associated, which may be used when the Person is also a taxonomic specialist.
@@ -59,11 +64,12 @@ images/persons_model_phpadm.png
 ## Picture Model
 **Pictures** are similar to [measurements](Trait-Objects@measurements) in that they might be associated with all [core objects](Core-Objects). Pictures may be **tagged**, i.e. you may define keywords to pictures, allowing to query them by [Tags](#tags). For example, a plant image may be tagged with 'flowers' or 'fruits' to indicate what is in the image, or a tag that informs about image quality.
 
-images/picture_model.png
+
+![Picture Model](https://github.com/opendatabio/datamodel/blob/master/picture_model.png)
 
 The Picture table and its direct links:
 
-images/picture_model_phpadm.png
+![Picture Model Tables](https://github.com/opendatabio/datamodel/blob/master/picture_model_phpadm.png)
 
 * Pictures are linked to the [Core-Objects](Core-Objects) through a [polymorphic relationship](#polymorphicrelationships) defined by columns `object_id` and `object_type` just like in the [Measurements](Trait-Objects#measurements) model.
 * Pictures are not stored in the database, but in the `public/upload_pictures` server storage folder. The naming convention for images have the following logic: `object_type+object_id`. An image from the voucher with id=1 will be named by the system as `voucher_1.jpg` and a thumbnail is generated for each image with `t_` prefix. All images are stored as `jpg`, regardless of the type that has been uploaded.
@@ -80,14 +86,15 @@ The **Tag** model allows users to define **translatable** keywords that may be u
 
 A Tag may have `name` and `description` in each language configured in the Language table, which will be stored in the `user_translations` table, which relates to the Tag model through a [polymorphic relationship](#polymorphicrelationships). Inputs for each language are shown in the web-interface Tag creation form.
 
-images/tag_model.png
+![Tag Model](https://github.com/opendatabio/datamodel/blob/master/tag_model.png)
 
 The tables structures and direct links:
-<img src="{{asset('images/tag_model_phpadm.png')}}" alt="Picture table" with=350>
+
+![Tag Model Tables](https://github.com/opendatabio/datamodel/blob/master/tag_model_phpadm.png)
 
 **Data access** [full users](Data-Access-Objects#users) may register tags, edit those they have inserted and delete those that have not been used. Tags have public access as they are just keywords to facilitate navegation.
 
 ## User Translation Model
 The **UserTranslation** model translates user data: [Trait](Trait-Objects#traits) and Trait Categories names and descriptions, [Picture](#pictures) descriptions and [Tags](#tags). The relations between these models are established by  [polymorphic relations](Core-Objects#polymorphicrelationships) using fields `translatable_type` and `translatable_id`. This model permits translations to any language listed in the **Language** table, which is currently only accessible for insertion and edition directly in the SQL database. Input forms in the web interface will be listed for registered Languages.
 
-images/usertranslation_model.png
+![User Translation Model](https://github.com/opendatabio/datamodel/blob/master/usertranslation_model.png)
