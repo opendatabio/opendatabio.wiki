@@ -15,7 +15,7 @@
   * [Person](Auxiliary-Objects#persons)
   * [Picture](Auxiliary-Objects#pictures)
   * [Tag](Auxiliary-Objects#tags)
-  * [User Translation](Auxiliary-Objects#usertranslations)
+  * [User Translation](Auxiliary-Objects#user_translations)
 * [**Data Access Objects**](Data-Access-Objects)
   * [Dataset](Data-Access-Objects#datasets)
   * [Projects](Data-Access-Objects#projects)
