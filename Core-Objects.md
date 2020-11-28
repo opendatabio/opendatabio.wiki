@@ -1,3 +1,5 @@
+<a name="coreobjects"></a>
+# Core Objects
 Core objects are: [Location](#location), [Voucher](#voucher), [Plant](#plant) and [Taxon](#taxon).
 
 These entities are considered "Core" because they may have [Measurements](Trait-Objects#measurements), i.e. you may register values for any custom user [Traits](Trait-Objects#traits), which basically acomodate any kind of biodiversity related data.
@@ -108,7 +110,7 @@ The main differences of the OpenDataBio Taxon model with other system is the hab
 ## Voucher Model
 The **Voucher** object is used mostly to store records of individuals deposited as specimens or samples in [Biological Collections or Herbaria](Data-Access-Objects#herbaria). However, it may also be used to store species occurences that do not have a physical specimen or sample in a Museum or Herbarium. This is also accomplished by the [Plant](#plants) object, which is mostly designed for forest plot related work. Animal occurrences and specimens should only be registered as Vouchers.
 
-Most relationships of the **Voucher** model are illustrated in the [Plant ER Diagram](#plant_erdiagram), and the relationships of Voucher with the [Collector](Auxiliary-Objects#persons) and [Identification](Auxiliary-Objects#identifications) objects are explained under the [Plant](#object), as Plant and Vouchers share the same relationships with them. Also, the `date` field in the Plant and Voucher tables may be an [incomplete date](Auxiliary-Objects#incompletedate).
+Most relationships of the **Voucher** model are illustrated in the [Plant ER Diagram](#plant_erdiagram), and the relationships of Voucher with the [Collector](Auxiliary-Objects#persons) and [Identification](Auxiliary-Objects#identifications) objects are explained under the [Plant](#plants), as Plant and Vouchers share the same relationships with them. Also, the `date` field in the Plant and Voucher tables may be an [incomplete date](Auxiliary-Objects#incompletedate).
 
 **Voucher** may have two types of `parent`, established through a [polymorphic relationship](#polymorphicrelationships): `parent_type` may be either a [Plant](#plants) or a [Location](#locations). If parent is Plant, then the `location` and `identification` attributes of the Voucher are those of the parent plant (`parent_id`).
 
