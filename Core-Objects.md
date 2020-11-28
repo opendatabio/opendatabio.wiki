@@ -1,5 +1,3 @@
-<a name="coreobjects"></a>
-# Core Objects
 Core objects are: [Location](#location), [Voucher](#voucher), [Plant](#plant) and [Taxon](#taxon).
 
 These entities are considered "Core" because they may have [Measurements](Trait-Objects#measurements), i.e. you may register values for any custom user [Traits](Trait-Objects#traits), which basically acomodate any kind of biodiversity related data.
