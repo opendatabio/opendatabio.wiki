@@ -1,3 +1,5 @@
+<a name="coreobjects"></a>
+# Core Objects
 Core objects are: [Location](#location), [Voucher](#voucher), [Plant](#plant) and [Taxon](#taxon).
 
 These entities are considered "Core" because they may have [Measurements](Trait-Objects#measurements), i.e. you may register values for any custom user [Traits](Trait-Objects#traits), which basically acomodate any kind of biodiversity related data.
@@ -12,22 +14,22 @@ The figure below exemplify the relations among the `Core objects` and with the [
 
 ![Core Objects](https://github.com/opendatabio/datamodel/blob/master/model_coreobjects.png)
 
-
-
+<a name="polymorphicrelationships"></a>
 ### Polymorphic relations
-
 Some of the foreign relations within OpenDataBio are mapped using [Polymorphic relations](https://laravel.com/docs/8/eloquent-relationships#polymorphic-relations). These are indicated in the model by having a field ending in `_id` and a field ending in `_type`. For instance, a [Voucher](#vouchers) may be related to a marked [Plant](#plants) or to a [Location](#locations), or a [Measurement](Trait-Objects#measurements) may be related to any of the core object. Ex: if one particular Voucher is related to the plant with `id=213`, the `parent_id` of this voucher will be 213, and the `parent_type` will be "App\Plant", which is the class name for the plant object. If another Voucher is related to Location with `id=12`, its `parent_id` will be 12, and its `parent_type` will be "App\Location".
 
 
+<a name="locations"></a>
+<br>
 ## Location Model
 The **Locations** table stores data representing real world locations. They may be countries, cities, conservation units, any spatial polygon, or points on the surface of Earth. These objects are hierarchical and have a parent-child relationship that allow to query ancestors and descendants as well, implemented using the Nested Set Model for hierarchical data of the Laravel library [Baum](https://github.com/etrepat/baum). The main exception to this rule are Conservation Units (UCs), which may span several cities or states, and have a different column for pertaining.
 
-images/location_model.png
-
+![Location Model](https://github.com/opendatabio/datamodel/blob/master/location_model.png)
 
 
 The tables structures and their direct links:
-images/location_model_phpadmin.png
+![Location Model](https://github.com/opendatabio/datamodel/blob/master/location_model_phpadmin.png)
+
 
 Columns `parent_id` together with `rgt`, `lft` and `deph` are used to define the Nested Set Model to query ancestors and descendants in a fast way. Only `parent_id` is specified by the user, the other columns are calculated by the Baum library from the id\+parent_id values that define the hierarchy. The Nested Model may be redefined by the server administrator (see documentation of the [Baum](https://github.com/etrepat/baum) library).
 
@@ -57,12 +59,11 @@ A **Plant** may have one or more [Vouchers](#voucher), representing physical sam
 An improvement is planned to allow a plant to have its identification from a voucher of a different plant. In this case, the plant identification will be the linked voucher identification. This adds complexity, but will permit  uncollected plants to have a voucher deposited in a Biological Collection, which is where identifications are updated and conducted and represents the case of many plot related work for which a sampled species may have only few vouchers for many sampled plants. This facilitates identification updates and their history tracking.
 
 
-images/plant_model.png
-
+![Plant Model](https://github.com/opendatabio/datamodel/blob/master/plant_model.png)
 
 
 The tables structures and their direct links:
-images/plant_model_phpadmin.png
+![Plant Model Tables](https://github.com/opendatabio/datamodel/blob/master/plant_model_phpadmin.png)
 
 
 * A Plant record **must** specify a [Location](#location) where it was collected, the `date` of collection, the field `tag` and the `project` the plant belongs to.
@@ -81,8 +82,7 @@ The general idea behind the **Taxon** model is to present tools for easily incor
 The main differences of the OpenDataBio Taxon model with other system is the hability to explicitly treat unpublished names, by linking such names with [Person](Auxiliary-Objects#persons) object as the author, making author mandatory for all taxons. Moreover, it allows one to define custom `clade` level taxons, basically allowing one to store, in addition to taxonomic rank categories, any node of the tree of life.
 
 
-
-images/taxon_model.png
+![Plant Model](https://github.com/opendatabio/datamodel/blob/master/taxon_model.png)
 
 
 * Like, Locations, the **Taxon** model has a parent-child relationship, implemented using the Nested Set Model for hierarchical data of the [Laravel library Baum](https://github.com/etrepat/baum) that allows to query ancestors and descendants. Hence, columns `rgt`, `lft` and `deph` of the taxon table are automatically filled by this library upon data insertion or update.
@@ -120,7 +120,7 @@ A Voucher may belong to one or more [Herbaria or Biological Collections](Data-Ac
   * `herbarium_type` - this is a numeric code that specify whether the specimen in the Collection is a nomenclatural type. Defaults to 0 (Not a Type); 1 for just 'Type', a generic form, and other numbers for other nomenclatural type names (see full list in [API Vouchers Endpoint](API#endpoint_vouchers) documentation)
 
 
-images/voucher_model.png
+![Plant Model](https://github.com/opendatabio/datamodel/blob/master/voucher_model.png)
 
 
 **Data access** Vouchers belong to [Projects](Data-Access-Objects#projects), so Project access policy apply to the vouchers in it. Only project collaborators and administrators may insert or edit vouchers in a project, even if the project is of public access.
