@@ -15,33 +15,24 @@ The figure below exemplify the relations among the `Core objects` and with the [
 
 images/model_coreobjects.png
 
-<br>
-<a name="polymorphicrelationships"></a>
+
 ### Polymorphic relations
+
 Some of the foreign relations within OpenDataBio are mapped using [Polymorphic relations](https://laravel.com/docs/8/eloquent-relationships#polymorphic-relations). These are indicated in the model by having a field ending in `_id` and a field ending in `_type`. For instance, a [Voucher](#vouchers) may be related to a marked [Plant](#plants) or to a [Location](#locations), or a [Measurement](Trait-Objects#measurements) may be related to any of the core object. Ex: if one particular Voucher is related to the plant with `id=213`, the `parent_id` of this voucher will be 213, and the `parent_type` will be "App\Plant", which is the class name for the plant object. If another Voucher is related to Location with `id=12`, its `parent_id` will be 12, and its `parent_type` will be "App\Location".
 
 
-<a name="locations"></a>
-<br>
 ## Location Model
 The **Locations** table stores data representing real world locations. They may be countries, cities, conservation units, any spatial polygon, or points on the surface of Earth. These objects are hierarchical and have a parent-child relationship that allow to query ancestors and descendants as well, implemented using the Nested Set Model for hierarchical data of the Laravel library [Baum](https://github.com/etrepat/baum). The main exception to this rule are Conservation Units (UCs), which may span several cities or states, and have a different column for pertaining.
 
-<br>
 images/location_model.png
 
 
 
-<br>
-<br>
 The tables structures and their direct links:
-<br>
 images/location_model_phpadmin.png
 
-
-<br>
 Columns `parent_id` together with `rgt`, `lft` and `deph` are used to define the Nested Set Model to query ancestors and descendants in a fast way. Only `parent_id` is specified by the user, the other columns are calculated by the Baum library from the id\+parent_id values that define the hierarchy. The Nested Model may be redefined by the server administrator (see documentation of the [Baum](https://github.com/etrepat/baum) library).
 
-<br>
 The `adm_level` column should indicate the administrative level of a location. By default, the following `adm_level` are configured in OpenDataBio:
   - `0` for country. **1** for first division within country (province, state);  **2** for second division (e.g. municipality). up to `adm_level=6` as administrative areas;
   - `99` is the code for *Conservation Units* (`uc`) - a conservation unit is a `location` that may be linked to multiple other locations. A UC should be stored under the appropriate level - a federal UC should have a country as "parent", a state reserve should have a "state" as "parent", and so on. Thus, one Location may have as parent a city and as uc_id the conservation unit location where it belongs.
@@ -50,13 +41,10 @@ The `adm_level` column should indicate the administrative level of a location. B
   - `101` for transects **NOT YET IMPLEMENTED**
   - The administrative levels may be configured in an OpenDataBio **before** importing any data to the database, see the [installation guide](installation) for details on that.
 
-<br>
 Column `datum` may record the geometry datum property, if known. If left blank, the location is considered to be stored using [WGS84](https://en.wikipedia.org/wiki/World_Geodetic_System) datum. However, there is no built in conversor from other types of data, so the maps displayed may be incorrect.
 
-<br>
 Column `geom` stores the location geometry in the database, allowing spatial queries in SQL language, such as `parent autodetection`. The geometry of a location may be `POINT`, `POLYGON` or `MULTIPOLYGON` and must be formatted using [Well-Known-Text](https://en.wikipedia.org/wiki/Well-known_text) geometry representation of the location. A location with a POINT geometry represent a simple lat/long point in space and should be avoided for locations that have area, which should be registered as POLYGON or MULTIPOLYGON, otherwise these will not be usefull for spatial queries. MULTIPOLYGON is less common, but it is useful if the entity is not continuous (e.g., the object representing a Country may have several islands).
 
-<br>
 When  a POLYGON is informed, the **first point within the geometry string is privileged**, i.e. it may be used as a reference for relative markings. For example, such point will be the reference for the `startx` and `starty` columns of a subplot location.
 
 
