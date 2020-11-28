@@ -1,4 +1,4 @@
-* [**Overview**](Home)
+* [**Home**](Home)
 * [**API Explained**](APi)
 * [**Model overview**](Home#data_model)
 * [**Core Objects**](Core-Objects)
