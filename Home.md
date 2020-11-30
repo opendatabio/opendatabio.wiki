@@ -1,10 +1,3 @@
-* [**Home**](#)
-* [**Core Objects**](Core-Objects)
-* [**Auxiliary Objects**](Auxiliary-Objects)
-* [**Trait Objects**](Trait-Objects)
-* [**Data Access Objects**](Data-Access-Objects)
-* [**API**](API)
-
 # OpenDataBio Documentation
 
 The OpenDatabBio is an opensource database developed to provide a flexible but robust framework to store, manage and distribute biological data. It is designed to accomodate many data types used in biological sciences and their relationships, particularly biodiversity and ecological studies, and serves as a data repository that allow users to download or request well-organized and documented research data.
