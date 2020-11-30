@@ -6,6 +6,7 @@ The OpenDataBio API ([Application Programming Interface -API](https://en.wikiped
 The API allows easy querying of the database and easy data importation through a [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) inspired interface. All API requests and responses are formatted in [JSON](https://en.wikipedia.org/wiki/JSON). The import and export tools of the web interface use the implemented APIs, so data exports and imports have standard formats.
 
 <a name="api_call"></a>
+***
 ## API call
 
 A simple call to the OpenDataBio API has four independent pieces:
@@ -18,6 +19,7 @@ A simple call to the OpenDataBio API has four independent pieces:
 The API call exemplified above can be entered in a browser, by using the full URL `http://opendatabio.inpa.gov.br/api/v0/taxons?valid=1`. When using the OpenDataBio-R client for API calls, this example would be called as  `odb_get_taxons(list(valid=1))`.
 
 <a name="api_authentication"></a>
+***
 ## API Authentication
 
 Authentication is done using an `API token`, that can be found under your user profile on the web interface. Authentication is required, so only registered users can access the API. The token is assigned to a single database user, and should not be shared, exposed, e-mailed or stored in version controls. To authenticate against the OpenDataBio API, use the token in the "Authorization" header of the API request. When using the R client, pass the token to the `odb_config` function `cfg = odb_config(token="your-token-here")`.
@@ -26,11 +28,13 @@ Authentication is done using an `API token`, that can be found under your user p
 Users will only have access to the data for which the user has permission and to, or any data with public access in the database, which by default includes locations, taxons, bibliographic references, persons and traits. Measurements, plants, and Vouchers access depends on permissions understood by the users token.
 
 <a name="api_versions"></a>
+***
 ## API versions
 
 The OpenDataBio API follows its own version number. This means that the client can expect to use the same code and get the same answers regardless of which OpenDataBio version that the server is running. All changes done within the same API version should be backward compatible. Our API versioning is handled by the URL, so to ask for a specific API version, use the version number between the base URL and endpoint, such as `http://opendatabio.inpa.gov.br/api/v0/taxons`
 
 <a name="endpoints"></a>
+***
 ## API EndPoints - v0 - unstable API version
 
 The API version 0 (v0) is an unstable version. The first stable version will be the API version 1.
@@ -73,8 +77,8 @@ The [OpenDataBio R package]()
 **The Import Data tools of the Web Interface use the POST API methods**
 
 | Endpoint |  HTTP verb | Description |
-| --- | --- | --- | 
-| [measurements](#endpoint_measurements) | `POST` | Import Measurements to Datasets |
+| --- | --- | --- |
+| [measurements](#endpoint_measurements) | `POST` | Importo Measurements to Datasets |
 | [locations](#endpoint_locations) | `POST` | Imports locations |
 | [persons](#endpoint_persons) | `POST` | Imports a list of people |
 | [plants](#endpoint_plants) | `POST` | Imports a list of plants |
@@ -85,12 +89,14 @@ The [OpenDataBio R package]()
 
 
 <a name="endpoint_test"></a>
+***
 ### Test
 
 The test endpoint may be used to perform connection tests. It returns a `Success` message and the identity of the logged in user.
 
 
 <a name="endpoint_bibreferences"></a>
+***
 ### BibReferences Endpoint
 The `bibreferences` endpoint interact with the [bibreference](Auxiliary-Objects#bibreferences) table. Their basic usage is getting the registered Bibliographic References. Because this is a simple table it is just easier to get them all and query latter..
 
@@ -117,6 +123,7 @@ The `bibreferences` endpoint interact with the [bibreference](Auxiliary-Objects#
 
 
 <a name="endpoint_datasets"></a>
+***
 ### Datasets Endpoint
 The `datasets` endpoint interact with the [datasets](management_objects#datasets) table. Their basic usage is getting the registered Datasets, but not the data in the datasets (use the web interface for getting the complete data for a dataset or the [Measurements API](#endpoint_measurements)). Usefull for getting dataset_ids for importing Measurements.
 
@@ -136,9 +143,9 @@ The `datasets` endpoint interact with the [datasets](management_objects#datasets
   - `measurements_count` - the number of measurements in the dataset
   - `taggedWidth` - the list of tags applied to the dataset
 
+
 <a name="endpoint_herbaria"></a>
-
-
+***
 ### Herbaria Endpoint
 The `herbaria` endpoint interact with the [herbaria](management_objects#herbaria) table. Their basic usage is getting the list of Biological Collections (Herbaria and other plant and non-plant repositories of biological samples) registered in the database. Using for getting `herbarium_id` for importing data with the [Vouchers API](#endpoint_vouchers)).
 
@@ -154,8 +161,7 @@ The `herbaria` endpoint interact with the [herbaria](management_objects#herbaria
   - `irn` - only for Herbaria, the number of the herbarium in the [Index Herbariorum](http://sweetgum.nybg.org/science/ih/)
 
 <a name="endpoint_measurements"></a>
-
-
+***
 ### Measurements Endpoint
 The `measurements` endpoint interact with the [measurements](Auxiliary-Objects#measurements) table. Their basic usage is getting Data linked to Plants, Taxons, Locations or Vouchers, regardless of datasets, so it is usefull when you want particular measurements from different datasets that you have access for. If you want a full dataset, use the web interface, as it prepares a complete set of the dataset measurements and their associated data tables for download in your Job tab.
 
@@ -169,7 +175,7 @@ The `measurements` endpoint interact with the [measurements](Auxiliary-Objects#m
 - `plant=list of plant ids` return only the  measurements for the plant ids informed (ex `plant=1000,1200`)
 - `voucher=list of voucher ids` return only the  measurements for the voucher ids informed (ex `voucher=345,321`)
 - `location=list of voucher ids` return only measurements for the locations ids informed (ex `location=4,321`)- does not retrieve measurements for plants and vouchers in those locations, only measured locations, like plot soil surveys data.
-- `limit` and `offset` are SQL statements to limit the amount of data when trying to download a large number of measurements, as the request may fail due to memory constraints. See [Common endpoints](endpoint_common).
+- `limit` and `offset` are SQL statements to limit the amount of data when trying to download a large number of measurements, as the request may fail due to memory constraints. See [Common endpoints](#endpoint_common).
 
 
 
@@ -194,8 +200,6 @@ The `measurements` endpoint interact with the [measurements](Auxiliary-Objects#m
 
 
 #### POST format
-
-
 See the **Import Data Vignette** of the [OpenDataBio-R Client](https://github.com/opendatabio/opendatabio-r) for detailed information on how to import measurements for different types of [traits](Trait-Objects#traits).
 The following fields are allowed in a post API:
 
@@ -212,7 +216,23 @@ The following fields are allowed in a post API:
 * `notes` - any note you whish. In same cases this is a usefull place to store measurement related information. For example, when measuring 3 leaves of a voucher, you may indicate here to which leaf the measurement belongs, leaf1, leaf2, etc. allowing to link measurements from different traits by this field.
 * `duplicated` - by default, the import API will prevent duplicated measurements for the same trait, object and date; specifying `duplicated=1` will allow to import such duplicated measurements. Will assume 0 if not informed and will then check for duplicated values.
 
+
+<a name="endpoint_languages"></a>
+***
+### Languages
+The `languages` endpoint interact with the [Language](Auxiliary-Objects#user_translations) table. Their basic usage is getting a list of registered Languages to import [User Translations](Auxiliary-Objects#user_translations) like [Trait](#endpoint_traits) and TraitCategories names and descriptions.
+
+#### GET optional parameters: `none`
+
+#### Fields obtained
+  - `id` - the id of the language in the languages table (a local database id)
+  - `code` - the language string code;
+  - `name` - the language name;
+
+
+
 <a name="endpoint_locations"></a>
+***
 ### Locations
 The `locations` endpoints interact with the [locations](Core-Objects#locations) table. Their basic usage is getting a list of registered countries, cities, plots, etc, or importing new locations.
 
@@ -275,10 +295,9 @@ See the **Import Data Vignette** of the [OpenDataBio-R Client](https://github.co
 
 
 <a name="endpoint_persons"></a>
-
-
+***
 ### Persons
-The `persons` endpoint interact with the [Person](Auxiliary-Objects#persons) table. The basic usage is getting a list of registered people (plant and voucher collectors, taxonomic specialists or database users), with full name, abbreviation and e-mail.
+The `persons` endpoint interact*** with the [Person](Auxiliary-Objects#persons) table. The basic usage is getting a list of registered people (plat and voucher collectors, taxonomic specialists or database users), with full name, abbreviation and e-mail.
 
 
 #### GET optional parameters  `id`, `search`,`abbrev`, `email`, `limit`, `offset`
@@ -317,8 +336,7 @@ The following fields are allowed in a post API:
 
 
 <a name="endpoint_plants"></a>
-
-
+***
 ### Plants
 The `plants` endpoints interact with the [Plant](Core-Objects#plants) table. Their basic usage is getting a list of plants or import new ones.
 
@@ -357,8 +375,6 @@ Notice that all search fields (taxon, location and project) may be specified as 
 - `notes` - any note
 - `projectName` - the projectName the plant belongs to
 
-
-
 #### Additional relevant fields
 - `angle` and `distance` - azimuth in degrees and distance in meteres of the plant position in relation to its location (which in this case would be a geographical POINT). This may be used in some specific plant inventory surveys
 
@@ -388,6 +404,7 @@ The following fields are allowed in a post API:
 
 
 <a name="endpoint_projects"></a>
+***
 ### Projects EndPoint
 The `projects` endpoint interact with the [projects](management_objects#projects) table. The basic usage is getting the registered Projects, but not the plants nor vouchers in the projects, only counts and some basic info. Usefull for getting project_ids for importing Plants and Vouchers.
 
@@ -408,8 +425,7 @@ The `projects` endpoint interact with the [projects](management_objects#projects
 
 
 <a name="endpoint_taxons"></a>
-
-
+***
 ### Taxons
 The `taxons` endpoint interact with the [taxons](Core-Objects#taxons)  table. The basic usage is getting a list of registered taxonomic names or importing new taxonomic names.
 
@@ -429,7 +445,7 @@ Notice that `id`, `name` and `root` should not be combined.
 Taxon level options are:
 
 |Level |Level |Level  |Level|
-|:--------|:--------|:--------|:--------|
+|:----------------------------------------|:--------------------------------|:----------------------------------|:----------------------------------------|
 |<span style='color:red'>-100</span> for ` clade `                       |60 for ` cl., class `            |120 for ` fam., family `           |210 for ` section, sp., spec., species ` |
 |0 for ` kingdom `                        |70 for ` subcl., subclass `      |130 for ` subfam., subfamily `     |220 for ` subsp., subspecies `           |
 |10 for ` subkingd. `                     |80 for ` superord., superorder ` |150 for ` tr., tribe `             |240 for ` var., variety `                |
@@ -456,11 +472,8 @@ Taxon level options are:
 
 
 #### POST format
-
-
 See the **Import Data Vignette** of the [OpenDataBio-R Client](https://github.com/opendatabio/opendatabio-r) for detailed information on how to import [Taxons](Core-Objects#taxons).
 The following fields are allowed in a post API:
-
 
 * `name` - taxon full name **required**
 * `level` - may be the numeric id or a string describing the level (see above)
@@ -478,15 +491,85 @@ Note. Only name is required because the API will search the external nomenclatur
 
 
 <a name="endpoint_traits"></a>
+***
 ### Traits
-| [traits](#endpoint_traits) | `GET` | Lists variables (traits) list |`id`, `name`,`limit`,`offset`|
+The `traits` endpoint interact with the [Trait](Trait-Objects#traits) table. The basic usage is getting a list of variables and variables categories for importing [Measurements](Trait-Objects#measurements). The POST method allows you to import, but it is recommended that the Web Interface is used to store traits in the database, because the interface facilitates avoiding creating a redundant trait.
 
+#### GET optional parameters  `id`, `name`,`categories` `limit`,`offset`
+- `id=list` return only traits having the id or ids provided (ex `id=1,2,3,10`);
+- `name=string` return only traits having the `export_name` as indicated (ex `name=DBH`)
+- `language=mixed` return name and descriptions of both trait and categories in the specified language. Values may be 'language_id', 'language_code' or 'language_name';
+- `bibreference=boolean` - if true, include the [BibReference](Auxiliary-Objects#bibreferences) associated with the trait in the results;
+- `limit` and `offset` are SQL statements to limit the amount. See [Common endpoints](endpoint_common).
+
+
+#### Fields obtained with 'simple' option
+- `id` - the id of the Trait in the odbtraits table (a local database id)
+- `type` - the numeric code defining the Trait type
+- `typename` - the name of the Trait type
+- `export_name` - the export name value
+- `unit` - the unit of measurement for Quantitative traits
+- `range_min` - the minimum allowed value for Quantitative traits
+- `range_max` - the maximum allowed value for Quantitative traits
+- `link_type` - if Link type trait, the class of the object the trait links to (currently only Taxon)
+- `name` - the trait name in the language requested or in the default language
+- `description` - the trait description in the language requested or in the default language
+- `value_length` - the length of values allowed for Spectral trait types
+- `objects` - the types of object the trait may be used for, separated by pipe '|'
+- `categories` - each category is given for Categorical and Ordinal traits, with the following fields (the category `id`, `name`, `description` and `rank`). Ranks are meaningfull only for ORDINAL traits, but reported for all categorical traits.
+
+
+#### POST format
+The POST method allows you to batch import traits into the database and is designed for transfering data to OpenDataBio from other systems, including Trait Ontologies databases.  When entering few traits, it is **strongly recommended** that you enter traits one by one using the Web Interface form and then use the GET option for ids to import measurements.
+  1. As noted under the [Trait Model](Trait-Objects#traits) description, it is important that one really checks whether a needed Trait is not already in the DataBase to avoid multiplication of redundant traits. The Web Interface facilitates this process and in a batch process that involves multiple languages, trait name comparsions become too complicated. OpenDataBio only checks for identifical `export_name`, which must be unique within the database. Note, however, that Traits should also be as specific as possible for detailed metadata annotations.  
+  1. Traits use [User Translations](Auxiliary-Objects#user_translations) for names and descriptions, allowing a multilanguage, so names and descriptions of Trait and Trait Categories together with the respective language key (or id)
+
+See also the **Import Data Vignette** of the [OpenDataBio-R Client](https://github.com/opendatabio/opendatabio-r) for detailed information on how to import [Traits](Trait-Objects#traits).
+The following fields are allowed in a post API:
+
+
+**Fields for the POST method**:
+* `export_name=string` - a short name for the Trait, which will be used during data exports, are more easily used in trait selection inputs in the web-interface and also during data analyses outside OpenDataBio. **Export names must be unique** and have no translation. Short and [CamelCase](https://en.wikipedia.org/wiki/Camel_case) export names are recommended. Avoid diacritics (accents), special characters, dots and even white-spaces. **required**
+* `type=number` - a numeric code specifying the trait type. See the [Trait Model](Trait-Objects#traits) for a full list. **required**
+* `objects=list` - a list of the [Core objects](Core-Objects) the trait is allowed to be measured for. Possible values are 'Plant', 'Voucher', 'Location' and/or 'Taxon', singular and case sensitive. Ex:  "{'object': 'Plant,Voucher'}"; **required**
+* `name=json` - see translations below; **required**
+* `description=json` - see translations below; **required**
+* **Trait specific fields**:
+  * `units=string` - required for quantitative traits only (the unit o measurement). recommened to use English standards and full words, e.g. ('meters' instead of just 'm')
+  * `range_min=number` - optional for quantitative traits. specify the minimum value allowed as a Trait [Measurement](Trait-Objects#measurements)
+  * `range_max=number` - optional for quantitative. maximum allowed value for the trait.
+  * `categories=json` - **required for categorical and ordinal traits**; see translations below
+* `bibreference=number` - the id of a [BibReference](Auxiliary-Objects#bibreferences) object from which the trait definition and or trait categories are based upon.
+
+#### translations
+* Fields `name`, `description` must have the following structure to account for  [User Translations](Auxiliary-Objects#user_translations). They should be a list with the language as 'keys'. For example a `name` field may be informed as:
+  * using the Language code as keys: `{"en":"Diameter at Breast Height","pt":"Di\u00e2metro a Altura do Peito"}`
+  * or using the Language ids as keys:  `{"1":"Diameter at Breast Height","2":"Di\u00e2metro a Altura do Peito"}`.
+  * or using the Language names as keys:  `{"English":"Diameter at Breast Height","Portuguese":"Di\u00e2metro a Altura do Peito"}`.
+* Field `categories` must include for each category+rank+lang the following fields:
+  * `lang=mixed` - the id, code or name of the language of the translation, **required**
+  * `name=string` - the translated category name  **required** (name+rank+lang must be unique)
+  * `rank=number` - the rank for ordinal traits; for non-ordinal, rank is important to indicate the same category across languages, so may just use 1 to number of categories in the order you want. **required**
+  * `description=string` - optional for categories, a definition of the category.
+  * Example:
+    ```
+      [
+        {"lang":"en","rank":1,"name":"small","description":"smaller than 1 cm"},
+        {"lang":"pt","rank":1,"name":"pequeno","description":"menor que 1 cm"}
+        {"lang":"en","rank":1,"name":"big","description":"bigger than 10 cm"},
+        {"lang":"pt","rank":1,"name":"grande","description":"maior que 10 cm"},
+      ]
+    ```
+* Valid languages may be retrieved with the [Language API](#endpoint_languages).
 
 
 
 <a name="endpoint_vouchers"></a>
+***
 ### Vouchers
 The `vouchers` endpoints interact with the [Voucher](Core-Objects#vouchers) table. Their basic usage is getting and importing voucher specimens into the database.
+
+
 
 #### GET parameters `id`, `number`, `plant`, `location`, `collector`, `taxon`, `project`, `dataset`, `limit`, `offset`
 * `id=list` return only vouchers having the id or ids provided (ex `id=1,2,3,10`)
@@ -505,8 +588,7 @@ The `vouchers` endpoints interact with the [Voucher](Core-Objects#vouchers) tabl
 * `with_collectorsa=boolean` - must be used with `fields=all`, if set to true (1), returns the related collectors table
 
 
-Notice that some search fields (taxon, location, project and collector) may be specified as names - abbreviation, fullnames and emails in the case of collector - (eg, "taxon=Euterpe edulis") or as database ids. If a list is specified for one of these fields, all items of the list must be of the same type.
-
+Notice that some search fields (taxon, location, project and collector) may be specified as names - abbreviation, fullnames and emails in the case of collector - (eg, "taxon=Euterpe edulis") or as database ids. If a list is specified for one of these fields, **all items of the list must be of the same type**.
 
 
 #### Fields obtained with 'simple' option
@@ -572,7 +654,7 @@ The following fields are allowed in a post API:
 
 <a name='nomenclaturaltypes'></a>
 
-|**Nomenclatural types numeric does**|  |
+|**Nomenclatural types numeric does**               |
 |:-----------------|:------------------|
 |NotType :  0      |Isosyntype :  8    |
 |Type :  1         |Neotype :  9       |
@@ -587,6 +669,7 @@ The following fields are allowed in a post API:
 
 <a name="endpoint_jobs"></a>
 
+
 ### User Jobs
 | [userjobs](#endpoint_jobs) | `GET` | Lists user Jobs | `id`, `status`|
 
@@ -599,7 +682,9 @@ The `jobs` endpoints interact with the [[UserJob|Interface-and-data-access]] tab
 - `status=string` return only jobs for the specified status
 
 
-<a name="possible_erros"></a>
+<a name="possible_errors"></a>
+
+
 ***
 ### Possible errors
 
