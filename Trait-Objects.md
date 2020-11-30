@@ -2,7 +2,9 @@
 ## Measurement Model
 The **Measurements** table stores the values for [traits](#traits) measured for [core objects](core_objects). Its relationship with the core objects is defined by a [polymorphic relationship](#polymorphicrelationships) using columns `measured_id` and `measured_type`. These MorphTo relations are illustrated and explained in the [core objects](core_objects) page.
 
-![Plant Model](https://github.com/opendatabio/datamodel/blob/master/measurement_model.png)
+![](https://github.com/opendatabio/datamodel/blob/master/measurement_model.png)
+<img src="{{ asset('images/docs/measurement_model.png') }}" alt="Voucher model" with=350>
+
 
 * **Measurements** must belong to a [Dataset](Data-Access-Objects#datasets) - column `dataset_id`, which controls measurement access policy
 * A [Person](Auxiliary-Objects#persons) must be indicated as a **measurer** (`person_id`);
@@ -18,6 +20,7 @@ The **Measurements** table stores the values for [traits](#traits) measured for 
 
 
 <a name="traits"></a>
+***
 ## Trait Model
 The **ODBTrait** table represents user defined traits for which [Measurements](#measurements) by associated with one of the [core object](core_objects), either [Plant](core_objects#plants), [Voucher](core_objects#vouchers), [Location](core_objects#locations) or [Taxon](core_objects#taxons).
 
@@ -30,7 +33,8 @@ Traits are translatable entities, so their `name` and `description` values can b
 The Trait definition should be as specific as needed. The measurement of tree heights using direct measurement or a clinometer, for example, may not be easily converted from each other, and should be stored in different Traits. Thus, it is strongly recommended that the Trait definition field include information such as measurement instrument and other metadata that allows other users to understand whether they can use your trait or create a new one.
 
 
-![Trait Model](https://github.com/opendatabio/datamodel/blob/master/trait_model.png)
+![](https://github.com/opendatabio/datamodel/blob/master/trait_model.png)
+<img src="{{ asset('images/docs/trait_model.png') }}" alt="Voucher model" with=350>
 
 * The Trait definition must include an `export_name` for the trait, which will be used during data exports and are more easily used in trait selection inputs in the web-interface. **Export names must be unique** and have no translation. Short and [CamelCase](https://en.wikipedia.org/wiki/Camel_case) export names are recommended.
 * The following trait types are available:
@@ -54,14 +58,17 @@ The Trait definition should be as specific as needed. The measurement of tree he
 * Column `bibreference_id` is the key of a single [BibReference](Auxiliary-Objects#BibReferences) that may be linked to trait definition.
 * The `Trait-Objects` table stores the type of [core object](core_objects) (Taxon, Location, Voucher) that the trait can have a measurement for;
 
-.
+
+
 **Data access** A Trait name, definition, unit and categories may not be updated or removed if there is any measurement of this trait registered in the database. The only exceptions are: (a) it is permissible to add new categories to categorical (not ordinal) traits; (b) the user upddating the trait is the only Person that has measurements for the trait; (c) the user updating the trait is an Admin of all the datasets having measurements using trait; .
+
 
 
 **Link trait with Trait Ontologies See [issue #31](https://github.com/opendatabio/opendatabio/issues/31)**
 
 
 <a name="forms"></a>
+***
 ## Forms
 A **Form** is an organized group of [Traits](#traits), defined by a User in order to create a custom form that can be filled in for entering measurements through the web interface. A Form consists of a group of ordered Traits, which can be marked as "mandatory". Related entities are the **Report** and the **Filter**.
 
