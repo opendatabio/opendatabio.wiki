@@ -368,7 +368,7 @@ Available POST variables are:
 * `datum` - e.g. WSG84, the default;
 * `parent` - either the id or name of the parent location. The API will detect the parent based on the informed geometry and validate the informed parent. *detected parent has priority* if informed is different. If not given, the importation process will attempt to guess it unless you pass this parameter as 0. If `parent=0` and parent not detected it will be set as null;
 * `uc` - same as parent as Conservations Units are locations that transcends administrative boundaries. *detected UC have priority* if different from UC id informed in this field; If not given, the importation process will attempt to guess it unless you pass this parameter as 0.
-* when location is plot (`amd_level=100`), optional fields are:
+* when location is plot (`adm_level=100`), optional fields are:
   * dimensions: `x`, `y` for the plot (defines the Cartesian coordinates)
   * `startx` and `starty` cartesian coordinates within parent plot when subplot;
 * `notes` - any note you whish to add to your location;
