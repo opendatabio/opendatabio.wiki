@@ -3,7 +3,7 @@
 The **Measurements** table stores the values for [traits](#traits) measured for [core objects](core_objects). Its relationship with the core objects is defined by a [polymorphic relationship](#polymorphicrelationships) using columns `measured_id` and `measured_type`. These MorphTo relations are illustrated and explained in the [core objects](core_objects) page.
 
 ![](https://github.com/opendatabio/datamodel/blob/master/measurement_model.png)
-<img src="{{ asset('images/docs/measurement_model.png') }}" alt="Voucher model" with=350>
+
 
 
 * **Measurements** must belong to a [Dataset](Data-Access-Objects#datasets) - column `dataset_id`, which controls measurement access policy
@@ -34,7 +34,7 @@ The Trait definition should be as specific as needed. The measurement of tree he
 
 
 ![](https://github.com/opendatabio/datamodel/blob/master/trait_model.png)
-<img src="{{ asset('images/docs/trait_model.png') }}" alt="Voucher model" with=350>
+
 
 * The Trait definition must include an `export_name` for the trait, which will be used during data exports and are more easily used in trait selection inputs in the web-interface. **Export names must be unique** and have no translation. Short and [CamelCase](https://en.wikipedia.org/wiki/Camel_case) export names are recommended.
 * The following trait types are available:

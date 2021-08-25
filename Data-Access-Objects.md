@@ -16,7 +16,7 @@ A **citation** will be generated for any Project or Dataset, indicating how to c
 **DataSets** are groups of [Measurements](Trait-Objects#measurements) and may have one or more [Users](#users)  `administrators`, `collaborators` or `viewers`. Administrators may set the `privacy level` to *public access*, *restricted to registered users* or *restricted to authorized users*. This control access to the measurements within a dataset as exemplified in diagram below:
 
 ![](https://github.com/opendatabio/datamodel/blob/master/dataset_model.png)
-<img src="{{ asset('images/docs/dataset_model.png') }}" alt="Datasets model" with=350>
+
 
 Datasets may also have many [Bibliographic References](Auxiliary-Objects#bibreferences), which together with fields `policy`, `metadata` permits to annotate the dataset with relevant information for appending to downloads. This allows to:
     * Link any publication that have used the dataset and optionally indicate that they are of mandatory citation when using the data;
@@ -25,7 +25,7 @@ Datasets may also have many [Bibliographic References](Auxiliary-Objects#bibrefe
 
 
 ![](https://github.com/opendatabio/datamodel/blob/master/dataset_bibreference.png)
-<img src="{{ asset('images/docs/dataset_bibreference.png') }}" alt="Datasets model" with=350>
+
 
 
 <a name="projects"></a>
@@ -34,7 +34,7 @@ Datasets may also have many [Bibliographic References](Auxiliary-Objects#bibrefe
 The **Project** model groups [Individuals](Core-Objects#individuals) and [Vouchers](Core-Objects#vouchers) and interacts with [Users](#users) in the same way as Datasets, having  `administrators`, `collaborators` or `viewers` users. Administrators may set the `privacy level` to *public access*, *restricted to registered users* or *restricted to authorized users*, which controls the data for the Individuals and Vouchers objects belonging to the Project.
 
 ![](https://github.com/opendatabio/datamodel/blob/master/project_model.png)
-<img src="{{ asset('images/docs/project_model.png') }}" alt="Projects model" with=350>
+
 
 **Data access**: Measurements related to Individuals or Vouchers in a Project should be accessible to users having access to datasets with such measurements. The most restricted policy will be applied when they conflict. Datasets are independent from Projects and may aggregate Measurements from individuals and vouchers belonging to different projects.
 
@@ -51,7 +51,7 @@ There are three possible **access levels** for a user:
 
 
 ![](https://github.com/opendatabio/datamodel/blob/master/user_model.png)
-<img src="{{ asset('images/docs/user_model.png') }}" alt="Users model" with=350>
+
 
 Each user is assigned to the **registered user** level when she or he registers in an OpenDataBio system. After that, a **SuperAdmin** may promote her/him to Full User or SuperAdmin. SuperAdmins also have the ability to edit other users and remove them from the database.
 
@@ -69,7 +69,7 @@ The **UserJob** table is used to store temporarily background tasks, such as imp
 
 
 ![](https://github.com/opendatabio/datamodel/blob/master/user_userjob.png)
-<img src="{{ asset('images/docs/user_userjob.png') }}" alt="User Jobs model" with=350>
+
 
 
 **Data Access**: Each registered user can see, edit and remove their own UserJobs.

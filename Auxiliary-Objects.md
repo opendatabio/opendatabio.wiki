@@ -10,7 +10,7 @@ The **BibReference** table contains basically [BibTex](http://www.bibtex.org/) f
   * Indicate the source of a [Trait](Trait-Objects#traits) definition.
 
 ![](https://github.com/opendatabio/datamodel/blob/master/bibreference_model.png)
-<img src="{{ asset('images/docs/bibreference_model.png') }}" alt="BibReference model" with=350>*BibReference model and its relationships. Lines linking tables indicate the `methods` implemented, with colors indicating different Eloquent relationships.*
+*BibReference model and its relationships. Lines linking tables indicate the `methods` implemented, with colors indicating different Eloquent relationships.*
 
 ### Bibreferences table explained
 - The BibtexKey, authors and other relevant fields are extracted from the `bibtex` column.
@@ -29,7 +29,6 @@ The **Biocollection** object currenlty only stores basic information about Biolo
  The Biocollection object also interacts with the [Person](Auxiliary-Objects#persons) model. When a Person is linked to an biocollection it will be listed as a taxonomic specialist.
 
  ![](https://github.com/opendatabio/datamodel/blob/master/biocollection_model.png)
- <img src="{{ asset('images/docs/biocollection_model.png') }}" alt="Datasets model" with=350>
 
 **Data Access** - only administrators can register new Biocollections and delete unused biocollection. Updates are not yet implemented.
 
@@ -40,7 +39,7 @@ The **Biocollection** object currenlty only stores basic information about Biolo
 The **Identification** table represents the taxonomic identification of [Individuals](Core-Objects#individuals).
 
 ![](https://github.com/opendatabio/datamodel/blob/master/identification_model.png)
-<img src="{{ asset('images/docs/identification_model.png') }}" alt="Identification model" with=350>*Identification model and its relationships. Lines linking tables indicate the `methods` implemented, with colors indicating different Laravel Eloquent relationships*
+*Identification model and its relationships. Lines linking tables indicate the `methods` implemented, with colors indicating different Laravel Eloquent relationships*
 
 ### Identifications table explained
 
@@ -67,7 +66,7 @@ The **Person** object stores persons names, which may or may not be a [User](Dat
     * **taxonomic specialists** - linked with Taxon model by a pivot table named `person_taxon`;
 
 ![](https://github.com/opendatabio/datamodel/blob/master/person_model.png)
-<img src="{{ asset('images/docs/person_model.png') }}" alt="Person model" with=350>*Person model and its relationships. Lines linking tables indicate the `methods` implemented, with colors indicating different types of Laravel Eloquent methods, solid lines the direct and dashed the indirect relationships*
+*Person model and its relationships. Lines linking tables indicate the `methods` implemented, with colors indicating different types of Laravel Eloquent methods, solid lines the direct and dashed the indirect relationships*
 
 ### Persons table explained
 - mandatory columns are the person `full_name` and `abbreviation`;
@@ -86,7 +85,6 @@ The **Person** object stores persons names, which may or may not be a [User](Dat
 **Media files** are similar to [measurements](Trait-Objects@measurements) in that they might be associated with any [core object](Core-Objects). Media files may be images (jpeg, png, gif, tif), video or audito files and can be made freely accessible or placed in a [Project](Data-Access-Objects#projects) with a defined access policy. A <a href="https://creativecommons.org/licenses/">CreativeCommons.org</a> license must be assigned to them. Media files may be **tagged**, i.e. you may define keywords to them, allowing to query them by [Tags](#tags). For example, an individual image may be tagged with 'flowers' or 'fruits' to indicate what is in the image, or a tag that informs about image quality.
 
 ![](https://github.com/opendatabio/datamodel/blob/master/media_model.png)
-<img src="{{ asset('images/docs/media_model.png') }}" alt="Media model" with=350>
 
 * Media files (image, video, audio) are linked to the [Core-Objects](Core-Objects) through a [polymorphic relationship](#polymorphicrelationships) defined by columns `model_id` and `model_type`.
 * Multiple [Persons](#persons) may be associated with the Media for credits, these are linked with the **Collectors** table and its [polymorphic relationship](#polymorphicrelationships) structure.
@@ -105,12 +103,12 @@ The **Tag** model allows users to define **translatable** keywords that may be u
 A Tag may have `name` and `description` in each language configured in the Language table, which will be stored in the `user_translations` table, which relates to the Tag model through a [polymorphic relationship](#polymorphicrelationships). Inputs for each language are shown in the web-interface Tag creation form.
 
 ![](https://github.com/opendatabio/datamodel/blob/master/tag_model.png)
-<img src="{{ asset('images/docs/tag_model.png') }}" alt="Tag model" with=350>
+
 
 The tables structures and direct links:
 
 ![](https://github.com/opendatabio/datamodel/blob/master/tag_model_phpadm.png)
-<img src="{{ asset('images/docs/tag_model_phpadm.png') }}" alt="Tag model" with=350>
+
 
 **Data access** [full users](Data-Access-Objects#users) may register tags, edit those they have inserted and delete those that have not been used. Tags have public access as they are just keywords to facilitate navegation.
 
@@ -121,7 +119,7 @@ The tables structures and direct links:
 The **UserTranslation** model translates user data: [Trait](Trait-Objects#traits) and Trait Categories names and descriptions, [MediaFiles](#mediafiles) descriptions and [Tags](#tags). The relations between these models are established by  [polymorphic relations](Core-Objects#polymorphicrelationships) using fields `translatable_type` and `translatable_id`. This model permits translations to any language listed in the **Language** table, which is currently only accessible for insertion and edition directly in the SQL database. Input forms in the web interface will be listed for registered Languages.
 
 ![](https://github.com/opendatabio/datamodel/blob/master/usertranslation_model.png)
-<img src="{{ asset('images/docs/usertranslation_model.png') }}" alt="Tag model" with=350>
+
 
 
 <a name="incompletedate"></a>

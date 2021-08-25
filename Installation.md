@@ -40,7 +40,7 @@ laraverl-app/
 ----Dockerfile
 ----Makefile
 ```
-These are modified from [](https://github.com/dimadeush/docker-nginx-php-laravel), where you find a production setting as well.
+These are adapted from [this link](https://github.com/dimadeush/docker-nginx-php-laravel), where you find a production setting as well.
 
 #### Installation
 1. Make sure you have [Docker](https://www.docker.com/) and [Docker-compose](https://docs.docker.com/compose/install/) installed in your system;
@@ -50,7 +50,7 @@ These are modified from [](https://github.com/dimadeush/docker-nginx-php-laravel
 1. Enter the opendatabio directory created;
 1. Edit the environment file name `.env.docker`
 1. To install locally for development just adjust the following variables in the Dockerfile, which are needed to map the files owners to a docker user;
-    1. `UID` the numeric user your are logged in and which is the owner of all files and directories in the app directory.
+    1. `UID` the numeric user your are logged in and which is the owner of all files and directories in the opendatabio directory.
     1. `GDI` the numeric group the user belongs, usually same as UID.
 1. File `Makefile` containes shortcuts to the docker-compose commands used to build the services configured in the `docker-compose.yml` and auxiliary files in the `docker` folder.
 1. Build the docker containers using the shortcuts (read the Makefile to undersand the commands)
@@ -78,7 +78,7 @@ make composer-install
 make migrate
 ```
 
-1. If worked, then Opendatabio will be available in your browser [](http::/localhost:8080).
+1. If worked, then Opendatabio will be available in your browser [http::/localhost:8080](http::/localhost:8080).
 1. Login with superuser `admin@example.org` and password `password1`
 1. Additional configurations in these files are required for a production environment and deployment;
 
@@ -88,6 +88,26 @@ The docker images may be deleted without loosing any data.
 The mysql tables are stored in a volume. You may change to a local path bind.
 ```bash
 docker volume list
+```
+
+### Using
+See the contents of Makefile.
+```bash
+make stop
+make start
+make restart
+docker ps
+...
+```
+
+If you have issues and change docker files, you may need to rebuild:
+
+```bash
+#delete all images without loosing data
+make stop
+docker system prune -a  #and accepts Yes
+make build
+make start
 ```
 
 <a name="withoutdocker"></a>
@@ -214,7 +234,7 @@ Configure Supervisor, which is required for jobs. Create a file name **opendatab
 ;--------------
 [program:opendatabio-worker]
 process_name=%(program_name)s_%(process_num)02d
-command=php /home/odbserver/opendatabio/artisan queue:work --sleep=3 --tries=1 --timeout=0 --daemon
+command=php /home/odbserver/opendatabio/artisan queue:work --sleep=3 --tries=1 --timeout=0
 autostart=true
 autorestart=true
 user=odbserver

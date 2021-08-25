@@ -11,7 +11,7 @@ Core objects are: [Location](#location), [Voucher](#voucher), [Individual](#indi
 <br>
 <br>
 ![](https://github.com/opendatabio/datamodel/blob/master/model_coreobjects.png)
-<img src="{{ asset('images/docs/model_coreobjects.png') }}" alt="Core Objects model" with=350>*This figure show the relationships among the `Core objects` and with the [Measurement Model](Trait-Objects#measurements). The [Identification Model](Auxiliary-Objects#identifications) is also included for clarity. Solid links are direct relationships, while dashed links are indirect relationships (e.g. Taxons has many Vouchers through Individuals, and have many Individuals through identifications). The red solid lines link the `Core objects` with the Measurement model through [polymorphic relationships](#polymorphicrelationships). The dotted lines on the Measurement model just allow access to the measured core-object and to the models of link type traits.*
+*This figure show the relationships among the `Core objects` and with the [Measurement Model](Trait-Objects#measurements). The [Identification Model](Auxiliary-Objects#identifications) is also included for clarity. Solid links are direct relationships, while dashed links are indirect relationships (e.g. Taxons has many Vouchers through Individuals, and have many Individuals through identifications). The red solid lines link the `Core objects` with the Measurement model through [polymorphic relationships](#polymorphicrelationships). The dotted lines on the Measurement model just allow access to the measured core-object and to the models of link type traits.*
 <br>
 <br>
 
@@ -21,11 +21,9 @@ Core objects are: [Location](#location), [Voucher](#voucher), [Individual](#indi
 The **Locations** table stores data representing real world locations. They may be countries, cities, conservation units, any spatial polygon, or points on the surface of Earth. These objects are hierarchical and have a parent-child relationship that allow to query ancestors and descendants as well, implemented using the Nested Set Model for hierarchical data of the Laravel library [Baum](https://github.com/etrepat/baum). The main exception to this rule are Conservation Units (UCs), which may span several cities or states, and have a different column for pertaining.
 
 ![](https://github.com/opendatabio/datamodel/blob/master/location_model.png)
-<img src="{{ asset('images/docs/location_model.png') }}" alt="Location model" with=350>
 *This figure shows the relationships of the `Location` model throught the methods implemented in the shown classes. The pivot table linking Location to Individual allow an individual to have multiple locations and each location for the individual to have specific attributes like date_time, altitude, relative_position and notes.*
 <br><br>
 ![](https://github.com/opendatabio/datamodel/blob/master/location_model_phpadmin.png)
-<img src="{{ asset('images/docs/location_model_phpadmin.png') }}" alt="Location model" with=350>
 *The same tables related with the Location model with the direct and non-polymoprhic relationships indicated*.
 
 ###Location Table Columns
@@ -53,12 +51,12 @@ The **Individual** object represents the record for an individual. It may be an 
 
 
 ![](https://github.com/opendatabio/datamodel/blob/master/individual_model.png)
-<img src="{{ asset('images/docs/individual_model.png') }}" alt="Individual model" with=350>*This figure shows the Individual Model and the models it relates to, except the Measurement and Location models, as their relationships with Individuals is shown elsewhere in this page. Lines linking models indicate the `methods` or functions implemented in the classes to access the relationships. Dashed lines indicate indirect relationships and the colors the different types of Laravel Eloquent methods.*
+*This figure shows the Individual Model and the models it relates to, except the Measurement and Location models, as their relationships with Individuals is shown elsewhere in this page. Lines linking models indicate the `methods` or functions implemented in the classes to access the relationships. Dashed lines indicate indirect relationships and the colors the different types of Laravel Eloquent methods.*
 
 
 
 ![](https://github.com/opendatabio/datamodel/blob/master/individual_model_phpadmin.png)
-<img src="{{ asset('images/docs/individual_model_phpadmin.png') }}" alt="Individual model" with=350>*The same tables related with the Individual model, their columns and the direct and non-polymoprhic relationships among them*.
+*The same tables related with the Individual model, their columns and the direct and non-polymoprhic relationships among them*.
 
 ###Individual Table Columns
 - A Individual record **must** specify at least one [Location](#location) where it was registered, the `date` of registration, the field `tag` and the `project_id` the individual belongs to.
@@ -81,7 +79,7 @@ The **Individual** object represents the record for an individual. It may be an 
 The general idea behind the **Taxon** model is to present tools for easily incorporating valid taxonomic names from Online Taxonomic Repositories (currently Tropicos.org, IPNI.org, MycoBank.org, Zoobank.org and GBIF are implemented), but allowing for the inclusion of names that are not considered valid, either because they are still **unpublished** (e.g. a morphotype), or the user disagrees with published synomizations, or the user wants to have all synomyms registered as invalid taxons in the system.  Moreover, it allows one to define custom `clade` level taxons, basically allowing one to store, in addition to taxonomic rank categories, any node of the tree of life.  Any registered Taxon can be used in Individual identifications, and Measurements may be linked to taxonomic names.
 
 ![](https://github.com/opendatabio/datamodel/blob/master/taxon_model.png)
-<img src="{{ asset('images/docs/taxon_model.png') }}" alt="Taxon model" with=350>*Taxon model and its relationships. Lines linking tables indicate the `methods` implemented in the shown classes, with colors indicating different Eloquent relationships*
+*Taxon model and its relationships. Lines linking tables indicate the `methods` implemented in the shown classes, with colors indicating different Eloquent relationships*
 
 ### Taxon table explained
 
@@ -113,7 +111,7 @@ The general idea behind the **Taxon** model is to present tools for easily incor
 The **Voucher** model is used to store records of specimens or samples from [Individuals](#individuals) deposited in [Biological Collections](Data-Access-Objects#biocollections). Therefore, the only mandatory information required to register a Voucher are `individual`, `biocollection` and whether the specimen is a nomenclatural type (which defaults to non-type if not informed).
 
 ![](https://github.com/opendatabio/datamodel/blob/master/voucher_model.png)
-<img src="{{ asset('images/docs/voucher_model.png') }}" alt="Voucher model" with=350>*Voucher model and its relationships. Lines linking tables indicate the `methods` implemented in the shown models, with colors indicating different Eloquent relationships. Not that Identification nor Location are show because Vouchers do not have their own records for these two models, they are just inherited from the Individual the Voucher belongs to*
+*Voucher model and its relationships. Lines linking tables indicate the `methods` implemented in the shown models, with colors indicating different Eloquent relationships. Not that Identification nor Location are show because Vouchers do not have their own records for these two models, they are just inherited from the Individual the Voucher belongs to*
 
 ### Vouchers table explained
 

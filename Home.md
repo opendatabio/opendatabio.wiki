@@ -25,15 +25,6 @@ The facilitate data model understanding, as it includes many tables and complex 
 * [Data Access Objects](Data-Access-Objects) - objects that facilitate data management and data access permissions definitions
 * [Auditing](Auditing) - audits for changes in data values and change history tracking.
 
-
-## Where to get it?
-
-<a href="https://github.com/opendatabio/opendatabio/tree/version.0.9.0-rc1" target="__blank" >
-  <i class="fab fa-github"></i>
-  GitHub - IN DEVELOPMENT - UNSTABLE
-</a>
-
-<br><br>
 ***
 **OBS**: Data model pages include Entity Relationships Diagrams (ERD) to facilitate understanding how the models and their tables interact in both the Laravel classes methods and in the SQL database structure. These diagrams were generated automatically from reading the OpenDataBio script files using [Laravel ER Diagram Generator](https://github.com/beyondcode/laravel-er-diagram-generator), so they express the direct and indirect relationships defined in the Data Model through the implemented `methods` within the classes. Some relationships are also expressed for clarity by custom views generated in the PhpMyAdmin designer tool.
 
