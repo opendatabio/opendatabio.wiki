@@ -33,8 +33,6 @@
 
 </details>
 
-***
-
 <details>
   <summary>Português</summary>  
 
